@@ -1,45 +1,30 @@
-<!-- Non-blocking KaTeX CSS -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous"></noscript>
-
-<!-- Non-blocking KaTeX JS loader -->
+<!-- Self-hosted KaTeX JS & auto-render -->
 <script>
-(function() {
-    if (window.__katexLoaderStarted) return;
-    window.__katexLoaderStarted = true;
-
-    function renderKaTeX() {
-        if (typeof renderMathInElement !== 'function') return;
-        var target = document.querySelector('.td-content') || document.body;
-        if (!target) return;
-        renderMathInElement(target, {
-            delimiters: [
-                {left: '$$', right: '$$', display: true},
-                {left: '$', right: '$', display: false},
-                {left: '\\[', right: '\\]', display: true},
-                {left: '\\(', right: '\\)', display: false}
-            ],
-            throwOnError: false
-        });
-    }
-
-    function loadScript(src, onload) {
-        var s = document.createElement('script');
-        s.src = src;
-        s.async = true;
-        s.crossOrigin = 'anonymous';
-        s.onload = onload;
-        document.head.appendChild(s);
-    }
-
-    loadScript('https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js', function() {
-        loadScript('https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js', function() {
-            if (document.readyState === 'loading' && !document.querySelector('.td-content')) {
-                document.addEventListener('DOMContentLoaded', renderKaTeX, { once: true });
-            } else {
-                renderKaTeX();
-            }
-        });
+window.__renderDocsyKaTeX = function() {
+    if (window.__docsyKaTeXRendered) return;
+    if (typeof window.renderMathInElement !== 'function') return;
+    var target = document.querySelector('.td-content') || document.body;
+    if (!target) return;
+    window.__docsyKaTeXRendered = true;
+    window.renderMathInElement(target, {
+        delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false},
+            {left: '\\[', right: '\\]', display: true},
+            {left: '\\(', right: '\\)', display: false}
+        ],
+        throwOnError: false
     });
-})();
+};
+</script>
+<script defer src="{{ "vendor/katex/katex.min.js" | relURL }}?v=0.16.9"></script>
+<script defer src="{{ "vendor/katex/contrib/auto-render.min.js" | relURL }}?v=0.16.9" onload="window.__renderDocsyKaTeX && window.__renderDocsyKaTeX()"></script>
+<script>
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+        window.__renderDocsyKaTeX && window.__renderDocsyKaTeX();
+    }, { once: true });
+} else {
+    window.__renderDocsyKaTeX && window.__renderDocsyKaTeX();
+}
 </script>

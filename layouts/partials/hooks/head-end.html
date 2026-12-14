@@ -25,4 +25,7 @@ body::before {
 }
 {{- end }}
 </style>
+{{ if .IsPage -}}
+<link rel="stylesheet" href="{{ "vendor/katex/katex.min.css" | relURL }}?v=0.16.9">
+{{- end }}
 {{- end }}
