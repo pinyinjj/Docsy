@@ -6,7 +6,45 @@
 (function() {
     'use strict';
 
+    const SIDEBAR_STORAGE_KEY = 'docsy_sidebar_expanded_v1';
+
+    function getSavedSidebarExpandedIds() {
+        try {
+            const raw = window.sessionStorage.getItem(SIDEBAR_STORAGE_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            if (Array.isArray(parsed)) {
+                return new Set(parsed.filter(Boolean));
+            }
+        } catch (e) {}
+        return new Set();
+    }
+
+    function saveSidebarExpandedIds(overrideId, overrideExpanded) {
+        try {
+            const folders = document.querySelectorAll('.td-sidebar-nav .ul-1 > .td-sidebar-nav__section.with-child');
+            if (folders.length === 0) return;
+            const ids = new Set();
+            folders.forEach(function(folder) {
+                if (!folder.id) return;
+                if (folder.classList.contains('taxonomy-expanded') && folder.dataset.collapsing !== 'true') {
+                    ids.add(folder.id);
+                }
+            });
+            if (overrideId) {
+                if (overrideExpanded) {
+                    ids.add(overrideId);
+                } else {
+                    ids.delete(overrideId);
+                }
+            }
+            window.sessionStorage.setItem(SIDEBAR_STORAGE_KEY, JSON.stringify(Array.from(ids)));
+        } catch (e) {}
+    }
+
     function initTaxonomyCollapse() {
+        const savedSidebarIds = getSavedSidebarExpandedIds();
+        let hasSidebarFolders = false;
+
         // 1. 查找右侧侧边栏的 taxonomy cloud 容器
         const taxonomyClouds = document.querySelectorAll('.taxonomy-terms-cloud');
         
@@ -59,6 +97,7 @@
             // 添加箭头按钮
             if (!title.querySelector('.taxonomy-toggle-arrow')) {
                 const arrowButton = document.createElement('button');
+                arrowButton.type = 'button';
                 arrowButton.className = 'taxonomy-toggle-arrow';
                 arrowButton.setAttribute('aria-label', 'Toggle section');
                 
@@ -114,39 +153,53 @@
             // 监听标题点击
             title.addEventListener('click', toggleContainer);
 
-            // 初始状态逻辑
-            const hasActiveChild = container.querySelector('.active') !== null || container.querySelector('.td-sidebar-nav-active-item') !== null;
+            // 初始状态逻辑：若服务端已输出一致状态则避免无意义 DOM/样式写入
+            const hasActiveChild = container.classList.contains('active-path') ||
+                container.querySelector('.active') !== null ||
+                container.querySelector('.td-sidebar-nav-active-item') !== null;
             const isSinglePage = document.body.classList.contains('td-page') && !document.querySelector('.blog-page');
-            
-            // 默认收起逻辑：
-            // 1. 如果包含激活项（当前文章所属分类），必须展开
-            // 2. 如果是详情页（single），右侧 tags/cats 默认收起
-            // 3. 只有在列表页且不是侧边栏时，才默认展开
-            if (hasActiveChild) {
-                container.classList.add('taxonomy-expanded');
-                if (arrowButton) arrowButton.classList.add('expanded');
-                contentList.style.display = 'block';
-            } else if (!isSidebar && !isSinglePage) {
-                // 仅在非详情页的右侧云默认展开
-                container.classList.add('taxonomy-expanded');
-                if (arrowButton) arrowButton.classList.add('expanded');
-                contentList.style.display = 'block';
+            const isPersistedExpanded = isSidebar && Boolean(container.id && savedSidebarIds.has(container.id));
+            const shouldExpand = hasActiveChild || isPersistedExpanded || (!isSidebar && !isSinglePage);
+            if (isSidebar) hasSidebarFolders = true;
+
+            if (shouldExpand) {
+                if (!container.classList.contains('taxonomy-expanded') || container.classList.contains('taxonomy-collapsed')) {
+                    container.classList.remove('taxonomy-collapsed');
+                    container.classList.add('taxonomy-expanded');
+                    contentList.style.display = 'block';
+                }
+                if (arrowButton && !arrowButton.classList.contains('expanded')) {
+                    arrowButton.classList.add('expanded');
+                }
             } else {
-                container.classList.add('taxonomy-collapsed');
-                if (arrowButton) arrowButton.classList.remove('expanded');
-                contentList.style.display = 'none';
+                if (!container.classList.contains('taxonomy-collapsed') || container.classList.contains('taxonomy-expanded')) {
+                    container.classList.remove('taxonomy-expanded');
+                    container.classList.add('taxonomy-collapsed');
+                    contentList.style.display = 'none';
+                }
+                if (arrowButton && arrowButton.classList.contains('expanded')) {
+                    arrowButton.classList.remove('expanded');
+                }
             }
 
-            // 右侧标签云额外排序
+            // 右侧标签云额外排序（若服务端未排好序再调整 DOM）
             if (!isSidebar) sortTermsByCount(contentList);
         });
+
+        if (hasSidebarFolders) {
+            saveSidebarExpandedIds();
+        }
     }
 
     function expandContainer(container, list, arrow) {
         if (container.dataset.animating === 'true') return;
+        delete container.dataset.collapsing;
         container.dataset.animating = 'true';
         container.classList.remove('taxonomy-collapsed');
         container.classList.add('taxonomy-expanded');
+        if (container.classList.contains('td-sidebar-nav__section') && container.id) {
+            saveSidebarExpandedIds(container.id, true);
+        }
         list.style.display = 'block';
         const height = list.scrollHeight;
         list.style.maxHeight = '0px';
@@ -166,7 +219,11 @@
 
     function collapseContainer(container, list, arrow) {
         if (container.dataset.animating === 'true') return;
+        container.dataset.collapsing = 'true';
         container.dataset.animating = 'true';
+        if (container.classList.contains('td-sidebar-nav__section') && container.id) {
+            saveSidebarExpandedIds(container.id, false);
+        }
         list.style.maxHeight = list.scrollHeight + 'px';
         list.style.overflow = 'hidden';
         void list.offsetHeight;
@@ -180,6 +237,7 @@
             list.style.opacity = '';
             container.classList.remove('taxonomy-expanded');
             container.classList.add('taxonomy-collapsed');
+            delete container.dataset.collapsing;
             container.dataset.animating = 'false';
         }, 420);
     }
@@ -187,19 +245,29 @@
     function sortTermsByCount(list) {
         const terms = Array.from(list.children);
         if (terms.length <= 1) return;
+        let alreadySorted = true;
+        let prevCount = Infinity;
+        for (let i = 0; i < terms.length; i++) {
+            const count = parseInt(terms[i].querySelector('.taxonomy-count')?.textContent || '0', 10);
+            if (count > prevCount) {
+                alreadySorted = false;
+                break;
+            }
+            prevCount = count;
+        }
+        if (alreadySorted) return;
         terms.sort((a, b) => {
-            const countA = parseInt(a.querySelector('.taxonomy-count')?.textContent || '0');
-            const countB = parseInt(b.querySelector('.taxonomy-count')?.textContent || '0');
+            const countA = parseInt(a.querySelector('.taxonomy-count')?.textContent || '0', 10);
+            const countB = parseInt(b.querySelector('.taxonomy-count')?.textContent || '0', 10);
             return countB - countA;
         });
         terms.forEach(term => list.appendChild(term));
     }
 
-    // DOM加载完成后初始化
+    // 立即初始化已解析的侧边栏和标签云，并在 DOMContentLoaded 时兜底
+    initTaxonomyCollapse();
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initTaxonomyCollapse);
-    } else {
-        initTaxonomyCollapse();
+        document.addEventListener('DOMContentLoaded', initTaxonomyCollapse, { once: true });
     }
 
     // 使用MutationObserver监听动态内容

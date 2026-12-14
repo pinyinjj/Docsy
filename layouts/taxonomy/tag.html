@@ -76,6 +76,6 @@ body {
     </div>
   {{ end }}
 </div>
-<script defer src="{{ .Site.BaseURL }}js/custom-scrollbar.js"></script>
-<script defer src="{{ .Site.BaseURL }}js/taxonomy-collapse.js"></script>
+<script src="{{ "js/custom-scrollbar.js" | relURL }}?v={{ slicestr (md5 (readFile "static/js/custom-scrollbar.js")) 0 8 }}"></script>
+<script src="{{ "js/taxonomy-collapse.js" | relURL }}?v={{ slicestr (md5 (readFile "static/js/taxonomy-collapse.js")) 0 8 }}"></script>
 {{ end }}

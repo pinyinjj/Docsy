@@ -1,16 +1,4 @@
 {{ define "main" }}
-{{ if and (eq .Section "blog") (ne .IsHome true) }}
-<style>
-/* 为博客分类页面设置背景 */
-body {
-    background-image: url('{{ .Site.Params.blogBackground }}');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
-}
-</style>
-{{ end }}
 <div class="td-content blog-page">
   <h1>{{ .Title }}</h1>
   
@@ -121,7 +109,7 @@ body {
     {{ end }}
   </div>
 </div>
-<script defer src="{{ .Site.BaseURL }}js/custom-scrollbar.js"></script>
-<script defer src="{{ .Site.BaseURL }}js/taxonomy-collapse.js"></script>
-<script defer src="{{ .Site.BaseURL }}js/blog-card-adjust.js"></script>
+<script src="{{ "js/custom-scrollbar.js" | relURL }}?v={{ slicestr (md5 (readFile "static/js/custom-scrollbar.js")) 0 8 }}"></script>
+<script src="{{ "js/taxonomy-collapse.js" | relURL }}?v={{ slicestr (md5 (readFile "static/js/taxonomy-collapse.js")) 0 8 }}"></script>
+<script src="{{ "js/blog-card-adjust.js" | relURL }}?v={{ slicestr (md5 (readFile "static/js/blog-card-adjust.js")) 0 8 }}"></script>
 {{ end }}

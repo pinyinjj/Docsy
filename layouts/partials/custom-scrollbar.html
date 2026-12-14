@@ -1,2 +1,2 @@
-<script defer src="{{ .Site.BaseURL }}js/custom-scrollbar.js"></script>
+<script src="{{ "js/custom-scrollbar.js" | relURL }}?v={{ slicestr (md5 (readFile "static/js/custom-scrollbar.js")) 0 8 }}"></script>
 

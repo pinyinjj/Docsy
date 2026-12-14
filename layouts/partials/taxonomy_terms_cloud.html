@@ -1,0 +1,17 @@
+{{ $context := .context -}}
+{{ $taxo := .taxo -}}
+{{ $title := .title -}}
+{{ $isSingleBlog := and (eq $context.Kind "page") (eq $context.Section "blog") -}}
+{{ if isset $context.Site.Taxonomies (lower $taxo) -}}
+  {{ $taxonomy := index $context.Site.Taxonomies (lower $taxo) -}}
+  {{ if (gt (len $taxonomy) 0) -}}
+    <div class="taxonomy taxonomy-terms-cloud taxo-{{ urlize $taxo }} {{ if $isSingleBlog }}taxonomy-collapsed{{ else }}taxonomy-expanded{{ end }}">
+      <h5 class="taxonomy-title taxonomy-title-clickable">{{ with $title }}{{ . }}{{ else }}{{ humanize $taxo }}{{ end }}<button type="button" class="taxonomy-toggle-arrow{{ if not $isSingleBlog }} expanded{{ end }}" aria-label="Toggle section"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 L8 10 L12 6"></path></svg></button></h5>
+      <ul class="taxonomy-terms">
+        {{ range $taxonomy.ByCount -}}
+          <li><a class="taxonomy-term" href="{{ .Page.Permalink }}" data-taxonomy-term="{{ urlize .Page.Title }}"><span class="taxonomy-label">{{ .Page.Title }}</span><span class="taxonomy-count">{{ .Count }}</span></a></li>
+        {{ end -}}
+      </ul>
+    </div>
+  {{ end -}}
+{{ end -}}

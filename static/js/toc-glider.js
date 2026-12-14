@@ -165,11 +165,11 @@
     window.requestAnimationFrame(updateGlider);
   }
 
-  function init() {
-    var isBlog = document.body && document.body.classList.contains('td-blog');
-    if (!isBlog) return;
+  var initialized = false;
+  var scrollSpyAttached = false;
 
-    // Initialize Bootstrap ScrollSpy if available (ensures activate events fire)
+  function attachBootstrapScrollSpy() {
+    if (scrollSpyAttached) return;
     try {
       var tocNav = select('.td-page.td-blog .td-toc #TableOfContents');
       var navbar = select('.td-navbar');
@@ -179,6 +179,7 @@
         offset = Math.max(0, nbcr.height || 0) + 8; // small buffer
       }
       if (window.bootstrap && window.bootstrap.ScrollSpy && tocNav) {
+        scrollSpyAttached = true;
         // ScrollSpy attaches to document.body by default
         new window.bootstrap.ScrollSpy(document.body, {
           target: '#TableOfContents',
@@ -187,6 +188,19 @@
       }
     } catch (e) {
       // no-op
+    }
+  }
+
+  function init() {
+    if (initialized) return;
+    var isBlog = document.body && document.body.classList.contains('td-blog');
+    if (!isBlog) return;
+    initialized = true;
+
+    // Initialize Bootstrap ScrollSpy if available (ensures activate events fire)
+    attachBootstrapScrollSpy();
+    if (!scrollSpyAttached && document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', attachBootstrapScrollSpy, { once: true });
     }
 
     // Precompute ToC map and header offset
@@ -219,9 +233,18 @@
       });
     });
 
-    // Set initial active by scroll and position glider
+    // Set initial active by scroll and snap glider immediately (no animated slide from y=0)
+    var tocContainerInitial = select('.td-page.td-blog .td-sidebar-toc .td-toc') || select('.td-page.td-blog .td-toc');
     setActiveByScroll(tocItems, headerOffset);
-    updateGlider();
+    var initialActiveLink = getActiveTocLink();
+    if (initialActiveLink) {
+      moveGliderToLink(initialActiveLink, true);
+    } else {
+      updateGlider();
+    }
+    if (tocContainerInitial) {
+      tocContainerInitial.classList.add('toc-glider-ready');
+    }
 
     // Bootstrap ScrollSpy event (ignored while hovering)
     document.addEventListener('activate.bs.scrollspy', function (e) {
@@ -302,10 +325,9 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
+  init();
+  if (!initialized && document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
   }
 })();
 

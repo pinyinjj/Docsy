@@ -1,42 +1,4 @@
 {{ define "main" }}
-<style>
-
-body {
-    background-image: url('{{ .Site.Params.blogBackground }}');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
-}
-
-
-body::before {
-    content: '';
-    display: block !important;
-    background-color: rgba(255, 255, 255, 0.8) !important;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-}
-/* Sidebar text color for article pages */
-.td-section.td-blog .td-sidebar,
-.td-section.td-blog .td-sidebar-toc {
-    color: black !important;
-}
-.td-section.td-blog .td-sidebar a,
-.td-section.td-blog .td-sidebar-toc a {
-    color: black !important;
-}
-
-/* Fix paragraph spacing in blog content */
-.td-content p {
-    margin-top: 0.5rem;
-    margin-bottom: 0.2rem;
-}
-</style>
 <div class="td-content">
   <h1>{{ .Title }}</h1>
     <!-- 分类和标签 -->
@@ -105,7 +67,7 @@ body::before {
 </div>
 {{ partial "math.html" . }}
 {{ partial "mermaid.html" . }}
-<script defer src="{{ .Site.BaseURL }}js/toc-glider.js"></script>
-<script defer src="{{ .Site.BaseURL }}js/custom-scrollbar.js"></script>
-<script defer src="{{ .Site.BaseURL }}js/taxonomy-collapse.js"></script>
+<script src="{{ "js/toc-glider.js" | relURL }}?v={{ slicestr (md5 (readFile "static/js/toc-glider.js")) 0 8 }}"></script>
+<script src="{{ "js/custom-scrollbar.js" | relURL }}?v={{ slicestr (md5 (readFile "static/js/custom-scrollbar.js")) 0 8 }}"></script>
+<script src="{{ "js/taxonomy-collapse.js" | relURL }}?v={{ slicestr (md5 (readFile "static/js/taxonomy-collapse.js")) 0 8 }}"></script>
 {{ end }}

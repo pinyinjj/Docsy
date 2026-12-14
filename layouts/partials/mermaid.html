@@ -1,5 +1,4 @@
 {{ if .HasShortcode "mermaid" }}
-<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <style>
   .mermaid svg {
     max-width: 100% !important;
@@ -10,29 +9,30 @@
   }
 </style>
 <script>
-  (function() {
-    function initMermaid() {
-      if (typeof mermaid !== 'undefined') {
-        mermaid.initialize({
-          startOnLoad: true,
-          theme: 'default',
-          securityLevel: 'loose',
-          fontFamily: '"Jost", -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
-          flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
-          sequence: { useMaxWidth: true, htmlLabels: true }
-        });
-        console.log("Mermaid initialized successfully");
-      } else {
-        console.error("Mermaid library not loaded");
-        setTimeout(initMermaid, 500);
+  window.__initMermaid = function() {
+    if (window.__mermaidInitialized || typeof mermaid === 'undefined') return;
+    window.__mermaidInitialized = true;
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'default',
+      securityLevel: 'loose',
+      fontFamily: '"Jost", -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
+      flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+      sequence: { useMaxWidth: true, htmlLabels: true }
+    });
+    function runMermaid() {
+      if (typeof mermaid.run === 'function') {
+        mermaid.run();
+      } else if (typeof mermaid.init === 'function') {
+        mermaid.init();
       }
     }
-    
-    if (document.readyState === "complete" || document.readyState === "interactive") {
-      initMermaid();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', runMermaid, { once: true });
     } else {
-      document.addEventListener("DOMContentLoaded", initMermaid);
+      runMermaid();
     }
-  })();
+  };
 </script>
+<script async src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" onload="window.__initMermaid && window.__initMermaid()"></script>
 {{ end }}
