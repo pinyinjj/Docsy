@@ -40,7 +40,7 @@ draft: false
 
 ### 2.1 整体架构图
 
-{{< mermaid size="sm" >}}
+{{< mermaid size="l" >}}
 
 graph TB
     subgraph QGC["QGroundControl 客户端"]
@@ -104,7 +104,7 @@ graph TB
 
 #### 完整交互流程
 
-{{< mermaid >}}
+{{< mermaid size="xl" minWidth="1500px" >}}
 
 sequenceDiagram
     autonumber

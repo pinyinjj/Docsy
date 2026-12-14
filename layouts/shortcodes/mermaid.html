@@ -1,4 +1,5 @@
 {{- $size := .Get "size" | default "m" -}}
+{{- $minWidth := .Get "minWidth" -}}
 {{- $width := "580px" -}}
 {{- if eq $size "xs" }}{{ $width = "200px" -}}
 {{- else if eq $size "sm" }}{{ $width = "240px" -}}
@@ -44,8 +45,15 @@
   .mermaid-container .label {
     padding: 2px 4px !important;
   }
+
+  /* 宽图表支持横向滚动，避免被压扁缩小 */
+  .mermaid-container.mermaid-scrollable .mermaid svg {
+    max-width: none !important;
+    width: var(--mermaid-min-width) !important;
+    height: auto !important;
+  }
 </style>
-<div class="mermaid-container" style="width: {{ $width }}; max-width: 100%; margin: 1.5rem 0; margin-left: 0; margin-right: auto;">
+<div class="mermaid-container{{ if $minWidth }} mermaid-scrollable{{ end }}" style="width: {{ $width }}; max-width: 100%;{{ with $minWidth }} --mermaid-min-width: {{ . }};{{ end }} margin: 1.5rem 0; margin-left: 0; margin-right: auto;">
   <div class="mermaid-wrap" style="background: #fff; padding: 0.8rem; border-radius: 6px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); overflow-x: auto; -webkit-overflow-scrolling: touch;">
     <pre class="mermaid" style="background: white; border: none; padding: 0; margin: 0; font-family: inherit; display: block; margin: 0 auto;">
 %%{init: {"flowchart": {"nodeSpacing": 30, "rankSpacing": 30, "padding": 5}}}%%

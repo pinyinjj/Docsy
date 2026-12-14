@@ -534,7 +534,7 @@ plt.show()
 
 ### 4.3 执行分析
 
-{{< mermaid size="sm">}}
+{{< mermaid size="md" >}}
 
 graph TD
     A[飞行测试 / 采集数据] -->|QGC下载| B[.ulg 日志文件]
