@@ -165,13 +165,13 @@ export WATERMARK_FONT="/path/to/your/font.ttf"
 
 ### 基本使用
 
-1. **准备文件**：将PDF或Markdown文件放入`input/`目录
+1. **准备文件**：将PDF或Markdown文件放入input/目录
 2. **运行程序**：执行`python main.py`
-3. **查看结果**：处理后的文件在`output/`目录
+3. **查看结果**：处理后的文件在output/目录
 
 #### 调整水印样式
 
-修改`WatermarkConfig`中的相关参数：
+修改WatermarkConfig中的相关参数：
 
 ```python
 # 调整透明度

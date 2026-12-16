@@ -8,20 +8,20 @@ categories: ["游戏插件"]
 
 ## 1. 概述
 
-[`HekiliHelper`](https://github.com/pinyinjj/HekiliHelper) 是为《魔兽世界》插件 [`Hekili`](https://www.curseforge.com/wow/addons/hekili) 设计的辅助扩展模块。其核心目标并非独立运行，而是作为 `Hekili` 的功能延伸，提供主插件不具备的特定功能。例如，为治疗职业（如治疗萨满）提供智能技能推荐，以及为近战职业提供目标切换提示等。
+[HekiliHelper](https://github.com/pinyinjj/HekiliHelper) 是为《魔兽世界》插件 [Hekili](https://www.curseforge.com/wow/addons/hekili) 设计的辅助扩展模块。其核心目标并非独立运行，而是作为 Hekili 的功能延伸，提供主插件不具备的特定功能。例如，为治疗职业（如治疗萨满）提供智能技能推荐，以及为近战职业提供目标切换提示等。
 
-本文将通过代码实例，详细阐述 `HekiliHelper` 如何实现插件间非侵入式扩展的架构范式。
+本文将通过代码实例，详细阐述 HekiliHelper 如何实现插件间非侵入式扩展的架构范式。
 
 ## 2. 核心架构与实现原理
 
-`HekiliHelper` 的架构清晰地展示了在《魔兽世界》插件生态中，一个插件如何对另一个插件进行扩展。其核心实现依赖于以下关键机制：
+HekiliHelper 的架构清晰地展示了在《魔兽世界》插件生态中，一个插件如何对另一个插件进行扩展。其核心实现依赖于以下关键机制：
 
 ### 2.1. 插件的加载与初始化
 
-`HekiliHelper` 的加载与初始化过程遵循严谨的流程，以确保作为宿主插件的扩展模块能够稳定运行。
+HekiliHelper 的加载与初始化过程遵循严谨的流程，以确保作为宿主插件的扩展模块能够稳定运行。
 
-1.  **依赖声明与加载顺序**：首先，通过在核心文件 `HekiliHelper.toc` 中声明对主插件的依赖 (`## Dependencies: Hekili`)，确保《魔兽世界》客户端在加载 `HekiliHelper` 之前，必定已加载 `Hekili`。
-2.  **延迟初始化**：`HekiliHelper` 在自身代码加载后，并不立即执行核心逻辑。在 `HekiliHelper.lua` 的 `OnEnable` 方法中，它通过一个定时器（`C_Timer.After`）进行周期性轮询，检测 `Hekili` 是否已完全初始化。仅当确认主插件的核心更新函数 `Hekili.Update` 已存在时，`HekiliHelper` 才会启动其模块初始化，从而避免因宿主插件未就绪而导致的运行时错误。
+1.  **依赖声明与加载顺序**：首先，通过在核心文件 `HekiliHelper.toc` 中声明对主插件的依赖 (## Dependencies: Hekili)，确保《魔兽世界》客户端在加载 HekiliHelper 之前，必定已加载 Hekili。
+2.  **延迟初始化**：HekiliHelper 在自身代码加载后，并不立即执行核心逻辑。在 `HekiliHelper.lua` 的 `OnEnable` 方法中，它通过一个定时器（C_Timer.After）进行周期性轮询，检测 Hekili 是否已完全初始化。仅当确认主插件的核心更新函数 `Hekili.Update` 已存在时，HekiliHelper 才会启动其模块初始化，从而避免因宿主插件未就绪而导致的运行时错误。
 
     ```lua
     -- HekiliHelper.lua
@@ -46,12 +46,12 @@ categories: ["游戏插件"]
 
 ### 2.2. 核心技术：函数钩子 (Monkey Patching)
 
-`HekiliHelper` 与 `Hekili` 交互的核心技术是**函数钩子** (Function Hooking)，在动态语言环境中，这通常被称为**猴子补丁** (Monkey Patching)。
+HekiliHelper 与 Hekili 交互的核心技术是**函数钩子** (Function Hooking)，在动态语言环境中，这通常被称为**猴子补丁** (Monkey Patching)。
 
 其核心理念是在不修改目标程序源代码的前提下，利用语言的动态特性，在程序运行时（Runtime）拦截并修改其函数行为。
 
 *   **在 Lua 等动态脚本语言中的实现**：
-    `HekiliHelper` 的实现得益于 Lua 语言自身的动态特性，即函数可以作为值进行传递和赋值，从而允许在运行时被动态替换。
+    HekiliHelper 的实现得益于 Lua 语言自身的动态特性，即函数可以作为值进行传递和赋值，从而允许在运行时被动态替换。
 
     **Python 中的“猴子补丁” (Monkey Patching)**
     在 Python 中，“猴子补丁”指在运行时动态修改或替换现有模块、类或函数的代码。
@@ -87,11 +87,11 @@ categories: ["游戏插件"]
     因此，尽管“猴子补丁”功能强大，但应审慎使用。在可行的情况下，应优先考虑继承、组合或装饰器等替代方案。
 
 *   **在 C/C++, C# 等编译型语言中的实现**：
-    在这些语言中，实现函数钩子更为复杂，通常需要直接操作内存中的机器码（如利用 `Detours`, `MinHook` 库），或在中间语言层面进行注入（如使用 `Harmony` 库）。这与 Lua, Python 中利用语言原生动态性的方式存在本质区别。
+    在这些语言中，实现函数钩子更为复杂，通常需要直接操作内存中的机器码（如利用 Detours, MinHook 库），或在中间语言层面进行注入（如使用 Harmony 库）。这与 Lua, Python 中利用语言原生动态性的方式存在本质区别。
 
 ### 2.3. HekiliHelper 中的钩子应用
 
-`HekiliHelper` 通过在 `HekiliHelper.lua` 中定义的 `HookUtils.Wrap` 工具函数实现“猴子补丁”。该函数是实现逻辑注入的关键：
+HekiliHelper 通过在 HekiliHelper.lua 中定义的 `HookUtils.Wrap` 工具函数实现“猴子补丁”。该函数是实现逻辑注入的关键：
 
 ```lua
 -- HekiliHelper.lua
@@ -117,7 +117,7 @@ HekiliHelper.HookUtils = {
 }
 ```
 
-在 `Modules/HealingShamanSkills.lua` 模块的初始化函数中，该工具用于包装 `Hekili` 的核心更新函数 `Hekili.Update`：
+在 `Modules/HealingShamanSkills.lua` 模块的初始化函数中，该工具用于包装 Hekili 的核心更新函数 Hekili.Update：
 
 ```lua
 -- Modules/HealingShamanSkills.lua
@@ -137,17 +137,17 @@ function Module:Initialize()
     -- ...
 end
 ```
-通过此机制，`HekiliHelper` 实现了**非侵入式修改**与**精确时序控制**。利用 `C_Timer.After(0.001, ...)` 是实现此精确时序控制的关键技术，它确保 `Hekili` 当前的推荐计算已完全结束，随后 `HekiliHelper` 立即介入并修改计算结果。此方法既不破坏 `Hekili` 的内部状态，又能在 UI 渲染前完成数据修改。
+通过此机制，HekiliHelper 实现了**非侵入式修改**与**精确时序控制**。利用 `C_Timer.After(0.001, ...)` 是实现此精确时序控制的关键技术，它确保 Hekili 当前的推荐计算已完全结束，随后 HekiliHelper 立即介入并修改计算结果。此方法既不破坏 Hekili 的内部状态，又能在 UI 渲染前完成数据修改。
 
 ## 3. 功能实现细节
 
-### 3.1. 扩展配置界面 (`Options.lua`)
+### 3.1. 扩展配置界面 (Options.lua)
 
-`HekiliHelper` 将其配置选项无缝集成到 `Hekili` 的主配置界面中。
+HekiliHelper 将其配置选项无缝集成到 Hekili 的主配置界面中。
 
-`Ace3` 是一个为《魔兽世界》插件设计的综合性框架，它提供了一系列标准化的库（Libraries），旨在简化插件开发的常见任务，例如插件加载管理、变量存储（数据库）、配置界面生成（`AceConfig-3.0`）、聊天命令注册（`AceConsole-3.0`）以及事件处理等。通过使用 `Ace3`，开发者可以专注于核心功能的实现，而不必重复编写基础框架代码。`Hekili` 与 `HekiliHelper` 都深度依赖此框架。
+Ace3 是一个为《魔兽世界》插件设计的综合性框架，它提供了一系列标准化的库（Libraries），旨在简化插件开发的常见任务，例如插件加载管理、变量存储（数据库）、配置界面生成（AceConfig-3.0）、聊天命令注册（AceConsole-3.0）以及事件处理等。通过使用 Ace3，开发者可以专注于核心功能的实现，而不必重复编写基础框架代码。Hekili 与 HekiliHelper 都深度依赖此框架。
 
-此集成过程主要得益于 `Ace3` 框架中的 `AceConfig-3.0` 组件，该组件支持通过声明式的 Lua Table 构建 UI。
+此集成过程主要得益于 Ace3 框架中的 `AceConfig-3.0` 组件，该组件支持通过声明式的 Lua Table 构建 UI。
 
 1.  **定义配置表**：在 `Modules/Options.lua` 中，定义了所有 UI 控件的结构。例如，一个用于设置“激流”血量阈值的滑块：
     ```lua
@@ -174,7 +174,7 @@ end
     -- ...
     ```
 
-2.  **注入配置表**：在 `HekiliHelper.lua` 的 `IntegrateOptions` 函数中，将上述配置表挂载到 `Hekili` 主选项的 `args` 表下：
+2.  **注入配置表**：在 HekiliHelper.lua 的 IntegrateOptions 函数中，将上述配置表挂载到 Hekili 主选项的 `args` 表下：
     ```lua
     -- HekiliHelper.lua
     function HekiliHelper:IntegrateOptions()
@@ -186,15 +186,15 @@ end
         self:DebugPrint("|cFF00FF00[HekiliHelper]|r 选项已集成到Hekili主界面")
     end
     ```
-    `AceConfig` 框架将自动识别此新增的 `hekiliHelper` 表，并在 `Hekili` 的配置窗口中生成一个新的 `HekiliHelper` 标签页，从而实现了无缝的 UI 集成。
+    `AceConfig` 框架将自动识别此新增的 hekiliHelper 表，并在 Hekili 的配置窗口中生成一个新的 HekiliHelper 标签页，从而实现了无缝的 UI 集成。
 
-### 3.2. 注入动态逻辑与数据操作 (`HealingShamanSkills.lua`)
+### 3.2. 注入动态逻辑与数据操作 (HealingShamanSkills.lua)
 
-此模块承载了插件的核心功能。在 `Hekili.Update` 经钩子函数触发后，`InsertHealingSkills` 函数随即执行，并通过直接操作数据来改变最终的技能推荐。
+此模块承载了插件的核心功能。在 Hekili.Update 经钩子函数触发后，`InsertHealingSkills` 函数随即执行，并通过直接操作数据来改变最终的技能推荐。
 
-1.  **访问推荐队列**：`Hekili` 的每个显示器（Display）均包含一个 `Recommendations` 表，该表即为待显示的技能队列。`HekiliHelper` 通过 `Hekili.DisplayPool[dispName].Recommendations` 直接访问此队列。
+1.  **访问推荐队列**：Hekili 的每个显示器（Display）均包含一个 `Recommendations` 表，该表即为待显示的技能队列。HekiliHelper 通过 `Hekili.DisplayPool[dispName].Recommendations` 直接访问此队列。
 
-2.  **分析与决策 (`checkFunc`)**：模块的 `SkillDefinitions` 表为每个技能定义了一个 `checkFunc`。该函数依据当前游戏状态，判断是否应推荐此技能。以“激流”为例：
+2.  **分析与决策 (checkFunc)**：模块的 SkillDefinitions 表为每个技能定义了一个 `checkFunc`。该函数依据当前游戏状态，判断是否应推荐此技能。以“激流”为例：
     ```lua
     -- Modules/HealingShamanSkills.lua
     function Module:CheckRiptide()
@@ -224,7 +224,7 @@ end
     end
     ```
 
-3.  **数据注入 (`CheckAndInsertSkill`)**：若 `checkFunc` 返回 `true`，模块将创建一个模拟 `Hekili` 技能对象的表，并将其强制插入到 `Recommendations` 队列的特定位置（通常是最高优先级位置 `[1]`）。
+3.  **数据注入 (CheckAndInsertSkill)**：若 checkFunc 返回 true，模块将创建一个模拟 Hekili 技能对象的表，并将其强制插入到 Recommendations 队列的特定位置（通常是最高优先级位置 [1]）。
     ```lua
     -- Modules/HealingShamanSkills.lua
     function Module:CheckAndInsertSkill(skillDef, Queue, UI, dispName, targetUnit, insertPosition)
@@ -315,14 +315,14 @@ sequenceDiagram
 
 {{< /mermaid >}}
 
-`HekiliHelper` 通过一系列技术组合，实现了对现有插件的非侵入式功能增强：
+HekiliHelper 通过一系列技术组合，实现了对现有插件的非侵入式功能增强：
 1.  **依赖声明**：通过 `.toc` 文件建立基础的加载关系。
 2.  **延迟加载**：通过定时器轮询，确保在主插件完全就绪后启动。
 3.  **函数钩子 (Hooking)**：通过运行时包装主插件核心函数，获取执行自定义逻辑的机会。
 4.  **直接数据操作**：通过访问和修改主插件暴露的数据表（Table），实现功能的注入与修改。
-5.  **配置集成**：遵循主插件所使用的配置库（`AceConfig-3.0`）规范，将自身配置 UI 无缝嵌入。
+5.  **配置集成**：遵循主插件所使用的配置库（AceConfig-3.0）规范，将自身配置 UI 无缝嵌入。
 
-这种架构模式使得 `HekiliHelper` 能够与 `Hekili` 协作，同时保持了自身代码的独立性与可维护性，是实现模块化、可扩展插件的优秀范例。
+这种架构模式使得 HekiliHelper 能够与 Hekili 协作，同时保持了自身代码的独立性与可维护性，是实现模块化、可扩展插件的优秀范例。
 
 ---
 
@@ -330,4 +330,4 @@ sequenceDiagram
 - [HekiliHelper GitHub Repository](https://github.com/pinyinjj/HekiliHelper)
 - [Ace3 开发文档 (Getting Started)](https://www.wowace.com/projects/ace3/pages/getting-started)
 - [Hekili Addon on CurseForge](https://www.curseforge.com/wow/addons/hekili)
-- [Python 运行时补丁：`monkey-patching` 的利弊与风险](https://www.zyxy.net/archives/11200)
+- [Python 运行时补丁：monkey-patching 的利弊与风险](https://www.zyxy.net/archives/11200)

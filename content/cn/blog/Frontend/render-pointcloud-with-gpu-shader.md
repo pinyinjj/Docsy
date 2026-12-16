@@ -18,7 +18,7 @@ draft: false
 
 ## 1. 总体架构
 
-系统以单一的 `PointCloudRenderer` 类为核心——该类直接继承 `QQuickItem`，将网络数据拉取、Zstd 解压、坐标变换、热力图染色、GPU Shader 渲染、轨迹管理及交互控制全部收敛于一体。
+系统以单一的 PointCloudRenderer 类为核心——该类直接继承 `QQuickItem`，将网络数据拉取、Zstd 解压、坐标变换、热力图染色、GPU Shader 渲染、轨迹管理及交互控制全部收敛于一体。
 
 <!-- 注意：Shortcode 标签前后必须各保留一个空行 -->
 
@@ -51,7 +51,7 @@ graph TD
 
 ### 1.1 核心数据结构
 
-点云数据以紧凑结构体 `Point3D` 存储，包含三维坐标与 ABGR 颜色：
+点云数据以紧凑结构体 Point3D 存储，包含三维坐标与 ABGR 颜色：
 
 ```cpp
 struct Point3D {
@@ -64,7 +64,7 @@ struct Point3D {
 
 ### 1.2 Q_PROPERTY 接口
 
-`PointCloudRenderer` 向 QML 层暴露了丰富的属性接口：
+PointCloudRenderer 向 QML 层暴露了丰富的属性接口：
 
 | 属性 | 类型 | 用途 |
 |------|------|------|
@@ -94,7 +94,7 @@ struct Point3D {
 2.  **时间戳去重**：若 `serverTimestamp <= _lastTimestamp`，判定为重复或过时帧，跳过处理。
 3.  **Zstd 解压大小校验**：解压后的实际尺寸必须严格等于 `pointCount × 3 × sizeof(float)`，不匹配时丢弃并输出警告。
 
-> **当前限制**：协议头部缺少 Magic Number 与 CRC 校验和。`pointCount` 字段未做上限钳制——恶意构造的超大值可能导致 `decompressedData.resize()` 触发内存溢出。在工业级部署中，建议引入 `pointCount` 上限约束及包体完整性校验。
+> **当前限制**：协议头部缺少 Magic Number 与 CRC 校验和。`pointCount` 字段未做上限钳制——恶意构造的超大值可能导致 `decompressedData.resize()` 触发内存溢出。在工业级部署中，建议引入 pointCount 上限约束及包体完整性校验。
 
 ### 2.2 Zstd 解压与 Byte Unshuffle
 
@@ -116,7 +116,7 @@ size_t decompressedSize = ZSTD_decompress(
 
 **第二步：字节 Unshuffle**
 
-发送端按字节级别对 `float` 数据进行了重排（Shuffle）——将每个 `float` 的第 $i$ 字节集中排在一起。接收端通过双重循环执行逆变换：
+发送端按字节级别对 float 数据进行了重排（Shuffle）——将每个 float 的第 $i$ 字节集中排在一起。接收端通过双重循环执行逆变换：
 
 ```cpp
 int count = expectedPointCount;
@@ -132,11 +132,11 @@ for (int i = 0; i < elementSize; i++) {
 }
 ```
 
-> 字节 Shuffle 之所以能显著提升 Zstd 的压缩比，是因为相似高度点的 `float` 高位字节（符号位与指数位）几乎完全一致。将这些重复字节集中排列，使 Zstd 的 LZ77 字典匹配效率达到极致。
+> 字节 Shuffle 之所以能显著提升 Zstd 的压缩比，是因为相似高度点的 float 高位字节（符号位与指数位）几乎完全一致。将这些重复字节集中排列，使 Zstd 的 LZ77 字典匹配效率达到极致。
 
 **第三步：SoA → AoS 重组**
 
-Unshuffle 完成后，从连续内存中按偏移提取 $X$, $Y$, $Z$ 数组，逐个组包为 `Point3D` 结构体：
+Unshuffle 完成后，从连续内存中按偏移提取 $X$, $Y$, $Z$ 数组，逐个组包为 Point3D 结构体：
 
 ```cpp
 const float* xArr = reinterpret_cast<const float*>(soa.constData());
@@ -144,7 +144,7 @@ const float* yArr = reinterpret_cast<const float*>(soa.constData() + count * 4);
 const float* zArr = reinterpret_cast<const float*>(soa.constData() + count * 8);
 ```
 
-注意此处偏移使用 `count * 4` 而非 `count * sizeof(float)`——因为 SoA 布局下每一维度的数据块跨度为 `count × 4 字节`（每个 `float` 占 4 字节）。
+注意此处偏移使用 `count * 4` 而非 `count * sizeof(float)`——因为 SoA 布局下每一维度的数据块跨度为 `count × 4 字节`（每个 float 占 4 字节）。
 
 ## 3. 坐标转换与高度热力图
 
@@ -158,7 +158,7 @@ float mappedY = -z;      // ROS Z（Up）→ 取反，使高处显示在屏幕�
 float mappedZ = y;       // ROS Y（North）→ 深度轴
 ```
 
-此映射确保用户在旋转 Pitch（俯仰角）时，点云中物理位置更高的点直观地显示在屏幕更上方。由于最终渲染管线将 $Z$ 分量强制置零（见第 4.2 节），`mappedZ` 仅作为视角旋转时的中间参考值，不影响最终屏幕位置。
+此映射确保用户在旋转 Pitch（俯仰角）时，点云中物理位置更高的点直观地显示在屏幕更上方。由于最终渲染管线将 $Z$ 分量强制置零（见第 4.2 节），mappedZ 仅作为视角旋转时的中间参考值，不影响最终屏幕位置。
 
 ### 3.2 高度热力图
 
@@ -188,15 +188,15 @@ if (normZ < 0.5f) {
 
 ## 4. GPU Shader 投影管线
 
-这是本系统渲染架构的核心特征。系统不采用 CPU 端逐点软件投影，而是将 MVP 矩阵计算留在 CPU，将逐顶点变换推入 GPU——通过自定义 `QSGMaterial` 与手写 GLSL Shader 实现。
+这是本系统渲染架构的核心特征。系统不采用 CPU 端逐点软件投影，而是将 MVP 矩阵计算留在 CPU，将逐顶点变换推入 GPU——通过自定义 QSGMaterial 与手写 GLSL Shader 实现。
 
 ### 4.1 自定义材质与 Shader 体系
 
 系统定义了三个紧密协作的类：
 
-*   **`PointCloudMaterial`**（继承 `QSGMaterial`）：持有 MVP 矩阵和点大小 Uniform，启用 Blending 标志以确保 UI 图层渲染于点云之上。
-*   **`PointCloudShader`**（继承 `QSGMaterialShader`）：包含完整的 GLSL 顶点着色器和片段着色器源码。
-*   **`PointCloudNode`**（继承 `QSGGeometryNode`）：封装 `QSGGeometry` 和材质，定义顶点属性布局（位置 3×float + 颜色 4×ubyte）。
+*   **`PointCloudMaterial`**（继承 QSGMaterial）：持有 MVP 矩阵和点大小 Uniform，启用 Blending 标志以确保 UI 图层渲染于点云之上。
+*   **PointCloudShader**（继承 QSGMaterialShader）：包含完整的 GLSL 顶点着色器和片段着色器源码。
+*   **`PointCloudNode`**（继承 QSGGeometryNode）：封装 `QSGGeometry` 和材质，定义顶点属性布局（位置 3×float + 颜色 4×ubyte）。
 
 顶点着色器承担核心投影职责：
 
@@ -220,7 +220,7 @@ void main() {
 
 Shader 中 `gl_Position = vec4(pos.x, pos.y, 0.0, pos.w)` 将深度分量强制归零。这一设计确保了所有点云渲染在屏幕空间的同一深度层上，与二维 UI 元素的 $Z$ 排序一致——避免点云因深度冲突遮挡控件或产生不可预期的绘制顺序。
 
-在此前提下，`PointCloudMaterial` 的 `Blending` 标志确保 Qt Quick SceneGraph 按节点树顺序（点云先于 UI）进行后向合成。
+在此前提下，PointCloudMaterial 的 Blending 标志确保 Qt Quick SceneGraph 按节点树顺序（点云先于 UI）进行后向合成。
 
 ### 4.3 CPU 侧的 MVP 矩阵组装
 
@@ -243,11 +243,11 @@ ptsNode->markDirty(QSGNode::DirtyMaterial);
 
 $$\text{Vertex}_{\text{screen}} = T_{\text{center}} \cdot T_{\text{pan}} \cdot S_{\text{scale}} \cdot R_{\text{pitch}} \cdot R_{\text{yaw}} \cdot T_{\text{-target}} \cdot \text{Vertex}_{\text{world}}$$
 
-当用户旋转视角（改变 `_yaw` / `_pitch`）时，仅需更新 `mvpMatrix` Uniform 并调用 `markDirty(DirtyMaterial)`——几何数据缓冲区完全不变，避免了 $O(N)$ 的逐点重算开销。
+当用户旋转视角（改变 _yaw / _pitch）时，仅需更新 mvpMatrix Uniform 并调用 `markDirty(DirtyMaterial)`——几何数据缓冲区完全不变，避免了 $O(N)$ 的逐点重算开销。
 
 ### 4.4 顶点属性布局
 
-`PointCloudNode` 定义的顶点格式为：
+PointCloudNode 定义的顶点格式为：
 
 ```cpp
 static QSGGeometry::Attribute attribs[] = {
@@ -260,13 +260,13 @@ static QSGGeometry::Attribute attribs[] = {
 
 ### 4.5 渲染基元：GL_POINTS
 
-系统选择 `GL_POINTS` 作为点云渲染基元（`geometry.setDrawingMode(GL_POINTS)`），通过 `gl_PointSize` Uniform 控制点大小（固定为 2.0px）。这一策略免去了手工构建三角形方块的巨大开销，在场景累积显示数万点时仍能维持 60 FPS。
+系统选择 `GL_POINTS` 作为点云渲染基元（geometry.setDrawingMode(GL_POINTS)），通过 `gl_PointSize` Uniform 控制点大小（固定为 2.0px）。这一策略免去了手工构建三角形方块的巨大开销，在场景累积显示数万点时仍能维持 60 FPS。
 
 > 由于传给 GPU 的顶点仅包含三维世界坐标，GPU 完全通过 Shader 中的 MVP 矩阵获得深度感知。但最终 $Z$ 分量被强制归零（见 4.2 节），因此渲染结果本质上是「伪 3D」——遮挡关系取决于点提交顺序（后画的覆盖先画的），而非真实深度测试。
 
 ### 4.6 帧率统计与性能曲线
 
-`updatePaintNode` 中内嵌了轻量级帧率计数器，每 500ms 通过 `Qt::QueuedConnection` 发射一次信号以避免高频 QML 属性绑定开销。系统在不同点云规模下的实测帧率如下：
+updatePaintNode 中内嵌了轻量级帧率计数器，每 500ms 通过 `Qt::QueuedConnection` 发射一次信号以避免高频 QML 属性绑定开销。系统在不同点云规模下的实测帧率如下：
 
 <img src="/Docsy/images/pointcloud-fps-chart.png" alt="点云规模与渲染帧率" width="500" />
 
@@ -276,13 +276,13 @@ static QSGGeometry::Attribute attribs[] = {
 
 **第一阶段：陡降区（7 万 → 15 万，$-$25%）**。GPU 的并行计算单元数量是固定的。当点云数量翻倍时，每个着色器核心分摊的顶点数随之翻倍，Vertex Shader 执行时间线性增长。由于此时 GPU 尚未饱和，帧率对顶点数量高度敏感。
 
-**第二阶段：平缓衰减区（15 万 → 230 万，$-$67%）**。GPU 计算单元满负荷后，瓶颈从 Shader 计算转移至显存带宽与固定功能单元（光栅化器、ROP）。`GL_POINTS` 固定 2px 的光栅化开销与顶点数呈亚线性关系，因此即使点数从 100 万增至 230 万（$+130\%$），帧率仅从 30 FPS 降至 15 FPS（$-50\%$）。
+**第二阶段：平缓衰减区（15 万 → 230 万，$-$67%）**。GPU 计算单元满负荷后，瓶颈从 Shader 计算转移至显存带宽与固定功能单元（光栅化器、ROP）。GL_POINTS 固定 2px 的光栅化开销与顶点数呈亚线性关系，因此即使点数从 100 万增至 230 万（$+130\%$），帧率仅从 30 FPS 降至 15 FPS（$-50\%$）。
 
 ## 5. 多机轨迹与 3D 锥体方向指示器
 
-系统通过 `QMap<QString, QVector<Point3D>>` 按无人机 ID 维护轨迹数据，单机上限 5000 点，连续点间距小于 5cm 时不追加以节约内存。轨迹线以 `GL_LINES` 绘制（线宽 4.0px），并在每架无人机当前位置以 24 个三角形面片构建实心 3D 锥体表示飞行方向——通过两帧位置差分归一化得到方向向量，叉积构建局部正交基，锥体尺寸随缩放级别自适应钳制以保持恒定屏幕像素尺寸。无人机颜色使用黄金角度 $137^\circ$ 作为 HSV 色相累加步长。轨迹时钟回卷自愈机制在检测到时间戳回滚超过 5 秒时自动清空缓存。此外，系统提供 `performanceMode` 属性用于生成本地 35,000 个模拟点以测试渲染吞吐量。
+系统通过 `QMap<QString, QVector<Point3D>>` 按无人机 ID 维护轨迹数据，单机上限 5000 点，连续点间距小于 5cm 时不追加以节约内存。轨迹线以 `GL_LINES` 绘制（线宽 4.0px），并在每架无人机当前位置以 24 个三角形面片构建实心 3D 锥体表示飞行方向——通过两帧位置差分归一化得到方向向量，叉积构建局部正交基，锥体尺寸随缩放级别自适应钳制以保持恒定屏幕像素尺寸。无人机颜色使用黄金角度 $137^\circ$ 作为 HSV 色相累加步长。轨迹时钟回卷自愈机制在检测到时间戳回滚超过 5 秒时自动清空缓存。此外，系统提供 performanceMode 属性用于生成本地 35,000 个模拟点以测试渲染吞吐量。
 
-当用户选定一架无人机进行跟随时，系统通过 60Hz 定时器（`_animTimer`，16ms 间隔）驱动指数平滑动画：
+当用户选定一架无人机进行跟随时，系统通过 60Hz 定时器（_animTimer，16ms 间隔）驱动指数平滑动画：
 
 ```cpp
 float alpha = 0.1f;
@@ -311,11 +311,11 @@ void PointCloudRenderer::setPanX(qreal panX) {
 
 本方案与前两篇文档分别代表了 Qt 生态下点云渲染的三种技术路线，三者围绕「投影计算位置」构成了清晰的演进谱系。
 
-- **[基于 CPU 投影变换的多机点云可视化实现](/cn/blog/frontend/render-pointcloud-with-cpu/)**：在 `updatePaintNode` 中逐点执行 MVP 矩阵乘法与透视除法，CPU 完成全部投影后将 2D 屏幕坐标投递给 GPU。灵活性最高——可在投影循环中插入任意自定义逐点逻辑——但 CPU 单线程计算成为大规模点云的瓶颈。
+- **[基于 CPU 投影变换的多机点云可视化实现](/cn/blog/frontend/render-pointcloud-with-cpu/)**：在 updatePaintNode 中逐点执行 MVP 矩阵乘法与透视除法，CPU 完成全部投影后将 2D 屏幕坐标投递给 GPU。灵活性最高——可在投影循环中插入任意自定义逐点逻辑——但 CPU 单线程计算成为大规模点云的瓶颈。
 
 - **本方案（GPU Shader 投影）**：MVP 矩阵在 CPU 侧组装为 Uniform，逐顶点矩阵乘法交由 GPU Vertex Shader 并行执行。几何缓冲区存储的是三维世界坐标，视角旋转无需重建顶点数据，仅更新一个 4×4 矩阵即可。在 Qt Quick SceneGraph 二维管线上获得了接近 GPU 原生的吞吐量，同时保留了管线中间过程的完整控制权。
 
-- **[基于 Qt Quick 3D 的面向实时渲染多机点云渲染实现](/cn/blog/frontend/render-pointcloud-with-qtquick3d/)**：完全交由 Qt Quick 3D 引擎管理矩阵运算与渲染状态。开发体验最简——无需手写 GLSL——但依赖 Qt 6.x 的 `QQuick3DGeometry` API 和空间场景图集成。
+- **[基于 Qt Quick 3D 的面向实时渲染多机点云渲染实现](/cn/blog/frontend/render-pointcloud-with-qtquick3d/)**：完全交由 Qt Quick 3D 引擎管理矩阵运算与渲染状态。开发体验最简——无需手写 GLSL——但依赖 Qt 6.x 的 QQuick3DGeometry API 和空间场景图集成。
 
 ### 6.1 差异
 

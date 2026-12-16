@@ -11,7 +11,7 @@ draft: false
 
 ## 1. 服务接口
 
-`pointcloud-api-server` 是一个使用 Rust 实现的 ROS1 点云 API 服务。它的主要职责是将多个 ROS 点云话题和轨迹话题转换成 Web 端或移动端更容易消费的 HTTP 接口。
+pointcloud-api-server 是一个使用 Rust 实现的 ROS1 点云 API 服务。它的主要职责是将多个 ROS 点云话题和轨迹话题转换成 Web 端或移动端更容易消费的 HTTP 接口。
 
 核心能力包括：
 
@@ -24,7 +24,7 @@ draft: false
 
 ### 1.1 HTTP API 概览
 
-路由通常集中注册在 `Axum Router` 中。
+路由通常集中注册在 Axum Router 中。
 
 | 方法 | 路径 | 作用 |
 | --- | --- | --- |
@@ -52,32 +52,32 @@ draft: false
 
 服务实现可选用 Rust 2021，主要依赖如下：
 
-- `axum`：HTTP API 服务框架。
-- `tokio`：异步运行时，负责 HTTP 服务，定时任务和信号处理。
-- `rosrust`, `rosrust_msg`, `ros_pointcloud2`：连接 ROS1，订阅和发布 ROS 消息，并解析点云。
-- `dashmap`, `parking_lot`：并发状态管理。
-- `bytes`：高效存储和返回二进制点云帧。
-- `zstd`：压缩点云 payload。
-- `sysinfo`：采集 CPU 使用率。
-- `tracing`：输出运行日志。
+- axum：HTTP API 服务框架。
+- tokio：异步运行时，负责 HTTP 服务，定时任务和信号处理。
+- rosrust, rosrust_msg, ros_pointcloud2：连接 ROS1，订阅和发布 ROS 消息，并解析点云。
+- dashmap, `parking_lot`：并发状态管理。
+- bytes：高效存储和返回二进制点云帧。
+- zstd：压缩点云 payload。
+- sysinfo：采集 CPU 使用率。
+- tracing：输出运行日志。
 
 ## 3. API 服务流程
 
 微服务运行流程如下：
 
-1. 初始化 `tracing_subscriber` 日志。
+1. 初始化 tracing_subscriber 日志。
 2. 解析命令行参数。
 3. 普通启动时读取指定配置；未指定时，从约定路径加载默认配置。
 4. 传入文档生成参数时，仅读取配置并生成接口文档，随后退出。
 5. 读取并反序列化配置模型。
 6. 启动时可自动调用文档生成函数，保证接口文档与路由定义一致。
-7. 根据 `ROS_MASTER_URI` 获取 ROS Master 地址，默认值为 `http://localhost:11311`。
+7. 根据 ROS_MASTER_URI 获取 ROS Master 地址，默认值为 `http://localhost:11311`。
 8. 循环尝试连接 ROS Master，连接成功后调用 `rosrust::init` 初始化 ROS 节点。
 9. 创建全局共享状态 `Arc<AppState>`。
 10. 为配置中的每个轨迹话题创建 ROS 订阅。
 11. 启动每秒执行一次的带宽和 CPU 监控后台任务。
-12. 注册 `Ctrl+C` 处理逻辑。
-13. 创建 `Axum Router`，挂载所有 HTTP API。
+12. 注册 Ctrl+C 处理逻辑。
+13. 创建 Axum Router，挂载所有 HTTP API。
 14. 监听 `server.host:server.port` 并开始服务。
 
 ## 4. 配置参数
@@ -119,32 +119,32 @@ draft: false
 
 - `server.host` 和 `server.port`：HTTP 服务监听地址。
 - `raw_merge.output_hz`：点云融合 worker 的输出频率。
-- `raw_merge.voxel_size`：体素边长，例如 0.2m。
-- `raw_merge.source_topics`：输入点云话题列表。
+- raw_merge.voxel_size：体素边长，例如 0.2m。
+- raw_merge.source_topics：输入点云话题列表。
 - `raw_merge.merged_pc_topic`：合并后的 ROS 点云发布话题。
-- `trajectory.source_topics`：无人机 ID 到 ROS `nav_msgs/Path` 话题的映射。
-- `ros.master_retry_interval_ms`：ROS Master 不可用时的重试间隔。
+- trajectory.source_topics：无人机 ID 到 ROS `nav_msgs/Path` 话题的映射。
+- ros.master_retry_interval_ms：ROS Master 不可用时的重试间隔。
 
 ## 5. 全局状态设计
 
 服务可以使用 `Arc<AppState>` 在 Axum handler，ROS 回调和后台任务之间共享状态。
 
-`AppState` 中的核心字段包括：
+AppState 中的核心字段包括：
 
-- `config`：完整运行配置。
-- `merged_data`：最近一次可供 HTTP 返回的压缩点云帧。
+- config：完整运行配置。
+- merged_data：最近一次可供 HTTP 返回的压缩点云帧。
 - `pc_broadcast`：内部广播通道，用于发布最新压缩帧；是否暴露为流式 HTTP 接口由路由设计决定。
-- `merge_worker_active`：控制点云融合 worker 是否运行。
-- `publish_original_ros`：控制是否发布原始合并点云到 ROS。
+- merge_worker_active：控制点云融合 worker 是否运行。
+- publish_original_ros：控制是否发布原始合并点云到 ROS。
 - `publish_reconstructed_ros`：控制是否发布压缩解压后重建的点云到 ROS。
-- `download_progress`：下载进度状态，可用于扩展文件下载或长任务进度。
-- `bytes_sent` 和 `current_bandwidth`：统计 HTTP 点云接口的出站带宽。
-- `sys`：系统状态采集器，用于 CPU 负载。
-- `subscribers`：保存 ROS 订阅句柄，防止订阅被提前释放，也便于停止时移除。
-- `publishers`：保存 ROS 发布器。
-- `global_voxels`：全局已发送体素集合，用于增量过滤。
-- `last_publish_time`：最近一次发布点云帧的时间戳。
-- `trajectories`：按无人机 ID 保存轨迹点列表。
+- download_progress：下载进度状态，可用于扩展文件下载或长任务进度。
+- bytes_sent 和 `current_bandwidth`：统计 HTTP 点云接口的出站带宽。
+- sys：系统状态采集器，用于 CPU 负载。
+- subscribers：保存 ROS 订阅句柄，防止订阅被提前释放，也便于停止时移除。
+- publishers：保存 ROS 发布器。
+- global_voxels：全局已发送体素集合，用于增量过滤。
+- last_publish_time：最近一次发布点云帧的时间戳。
+- trajectories：按无人机 ID 保存轨迹点列表。
 
 ## 6. 核心服务实现
 
@@ -221,11 +221,11 @@ graph TD
 
 #### 6.1.1 融合 worker
 
-融合 worker 是点云相关 endpoint 共享的核心后台任务。它由启动类 endpoint 懒加载创建，并通过 `merge_worker_active` 防止重复启动。
+融合 worker 是点云相关 endpoint 共享的核心后台任务。它由启动类 endpoint 懒加载创建，并通过 merge_worker_active 防止重复启动。
 
-worker 创建后会为 `raw_merge.source_topics` 中的每个 ROS `sensor_msgs/PointCloud2` 话题注册订阅。每次收到 pointcloud 消息时，回调执行以下处理：
+worker 创建后会为 raw_merge.source_topics 中的每个 ROS sensor_msgs/PointCloud2 话题注册订阅。每次收到 pointcloud 消息时，回调执行以下处理：
 
-1. 使用 `ros_pointcloud2` 将消息转换为可迭代的 `PointXYZ`。
+1. 使用 ros_pointcloud2 将消息转换为可迭代的 PointXYZ。
 2. 过滤无效坐标。
 3. 对每个点计算体素索引。
 
@@ -235,19 +235,19 @@ worker 创建后会为 `raw_merge.source_topics` 中的每个 ROS `sensor_msgs/P
    iz = floor(z / voxel_size)
    ```
 
-4. 使用 `(ix, iy, iz)` 作为 key，将同一体素中的点累积为以下结构。
+4. 使用 (ix, iy, iz) 作为 key，将同一体素中的点累积为以下结构。
 
    ```text
    (sum_x, sum_y, sum_z, count)
    ```
 
-worker 按 `raw_merge.output_hz` 创建 `tokio::time::interval`。每次 tick 时，worker 会从 `shared_points` 取出本周期体素快照并清空写入端，然后执行：
+worker 按 raw_merge.output_hz 创建 `tokio::time::interval`。每次 tick 时，worker 会从 shared_points 取出本周期体素快照并清空写入端，然后执行：
 
-1. 查询 `global_voxels`，过滤已经发送过的体素。
-2. 将首次出现的体素写入 `global_voxels`，并加入本轮增量集合。
-3. 按 `(z, y, x)` 排序增强空间局部性。
+1. 查询 global_voxels，过滤已经发送过的体素。
+2. 将首次出现的体素写入 global_voxels，并加入本轮增量集合。
+3. 按 (z, y, x) 排序增强空间局部性。
 4. 用 `sum / count` 计算体素均值点。
-5. 使用 `FLOAT_MASK = 0xFFFF_F000` 对 `f32` 的 bit 表示做掩码，降低浮点细小噪声。
+5. 使用 `FLOAT_MASK = 0xFFFF_F000` 对 f32 的 bit 表示做掩码，降低浮点细小噪声。
 
 如果本轮没有新增体素，worker 会跳过后续编码和发布。
 
@@ -261,7 +261,7 @@ worker 按 `raw_merge.output_hz` 创建 `tokio::time::interval`。每次 tick �
 x0 x1 x2 ... | y0 y1 y2 ... | z0 z1 z2 ...
 ```
 
-2. 对 SoA 缓冲区执行 Byte-Shuffle，把每个 `float32` 的同序字节聚合到一起。
+2. 对 SoA 缓冲区执行 Byte-Shuffle，把每个 float32 的同序字节聚合到一起。
 3. 使用 Zstd level 3 压缩 shuffle 后的 payload。
 4. 在压缩数据前拼接 12 字节自定义头部。
 
@@ -271,7 +271,7 @@ x0 x1 x2 ... | y0 y1 y2 ... | z0 z1 z2 ...
 [12..N)   zstd compressed payload
 ```
 
-这个 HTTP payload 返回 `application/octet-stream`。如果同时设置 `Content-Encoding: zstd`，客户端应关闭自动解压，或直接按原始 bytes 读取响应体。原因是前 12 字节头部不是 Zstd 压缩流的一部分。
+这个 HTTP payload 返回 `application/octet-stream`。如果同时设置 Content-Encoding: zstd，客户端应关闭自动解压，或直接按原始 bytes 读取响应体。原因是前 12 字节头部不是 Zstd 压缩流的一部分。
 
 Byte-Shuffle 的输入输出可以抽象为：
 
@@ -289,8 +289,8 @@ aaa... bbb... ccc... ddd...
 
 ROS 回发布由融合 worker 在编码前后按开关执行：
 
-- `publish_original_ros = true` 时，将低噪声 XYZ 点集组装为 ROS `PointCloud2`，发布到 `raw_merge.merged_pc_topic`。
-- `publish_reconstructed_ros = true` 时，对 HTTP 二进制帧中的压缩 payload 解压，反 shuffle，还原 XYZ 点集，再组装为 ROS `PointCloud2` 发布到重建话题。
+- `publish_original_ros = true` 时，将低噪声 XYZ 点集组装为 ROS PointCloud2，发布到 raw_merge.merged_pc_topic。
+- `publish_reconstructed_ros = true` 时，对 HTTP 二进制帧中的压缩 payload 解压，反 shuffle，还原 XYZ 点集，再组装为 ROS PointCloud2 发布到重建话题。
 
 两个输出都使用单行点云结构：
 
@@ -303,15 +303,15 @@ is_dense = true
 
 #### 6.1.4 轨迹缓存
 
-服务启动后会按 `trajectory.source_topics` 订阅每个 ROS `nav_msgs/Path` 话题。收到 Path 消息时，取 `msg.poses.last()` 作为最新位置，从 ROS header stamp 计算毫秒时间戳，并按无人机 ID 写入 `trajectories`。
+服务启动后会按 trajectory.source_topics 订阅每个 ROS nav_msgs/Path 话题。收到 Path 消息时，取 `msg.poses.last()` 作为最新位置，从 ROS header stamp 计算毫秒时间戳，并按无人机 ID 写入 trajectories。
 
-轨迹缓存只保留每个无人机的有界历史记录。写入时会跳过重复时间戳，并在超过 `max_points_per_traj` 后删除最旧点。
+轨迹缓存只保留每个无人机的有界历史记录。写入时会跳过重复时间戳，并在超过 max_points_per_traj 后删除最旧点。
 
 #### 6.1.5 状态监控
 
 服务启动后会创建一个每秒执行一次的后台任务：
 
-1. 读取并清零 `bytes_sent`。
+1. 读取并清零 bytes_sent。
 2. 根据间隔时间计算出站带宽。
 3. 刷新 CPU 状态采集器。
 
@@ -327,8 +327,8 @@ Mbps = bytes * 8 / seconds / 1_000_000
 
 该 endpoint 用于启动原始合并点云输出。实现路径如下：
 
-1. 将 `publish_original_ros` 置为 `true`。
-2. 调用 `ensure_merge_worker_running`。
+1. 将 publish_original_ros 置为 true。
+2. 调用 ensure_merge_worker_running。
 3. 如果 worker 尚未运行，则按 6.1.1 创建 ROS 点云订阅和定时融合任务。
 4. 如果 worker 已运行，则复用现有任务，只改变输出开关。
 
@@ -338,19 +338,19 @@ Mbps = bytes * 8 / seconds / 1_000_000
 
 该 endpoint 用于关闭原始合并点云回发布。实现路径如下：
 
-1. 将 `publish_original_ros` 置为 `false`。
+1. 将 publish_original_ros 置为 false。
 2. 调用 `maybe_stop_merge_worker` 检查两个发布开关。
-3. 如果 `publish_reconstructed_ros` 仍为 `true`，worker 保持运行。
-4. 如果两个发布开关都为 `false`，执行统一清理。
+3. 如果 publish_reconstructed_ros 仍为 true，worker 保持运行。
+4. 如果两个发布开关都为 false，执行统一清理。
 
-统一清理包括：设置 `merge_worker_active = false`，移除 `raw_merge_*` 订阅，移除 ROS 发布器，并清空 `merged_data`。
+统一清理包括：设置 `merge_worker_active = false`，移除 `raw_merge_*` 订阅，移除 ROS 发布器，并清空 merged_data。
 
 #### 6.2.3 POST /api/pointcloud/raw_merge/reconstructed/start
 
 该 endpoint 用于启动压缩后重建点云输出。实现路径与 6.2.1 基本一致，差异只有输出开关：
 
-1. 将 `publish_reconstructed_ros` 置为 `true`。
-2. 调用 `ensure_merge_worker_running`。
+1. 将 publish_reconstructed_ros 置为 true。
+2. 调用 ensure_merge_worker_running。
 3. 复用融合 worker，压缩帧编码和重建回发布逻辑。
 
 重建逻辑已在 6.1.3 描述，此处不再重复。
@@ -359,9 +359,9 @@ Mbps = bytes * 8 / seconds / 1_000_000
 
 该 endpoint 用于关闭重建点云回发布。实现路径与 6.2.2 相同，差异只有关闭的状态位：
 
-1. 将 `publish_reconstructed_ros` 置为 `false`。
-2. 调用 `maybe_stop_merge_worker`。
-3. 根据 `publish_original_ros` 是否仍为 `true` 决定保留或清理 worker。
+1. 将 publish_reconstructed_ros 置为 false。
+2. 调用 maybe_stop_merge_worker。
+3. 根据 publish_original_ros 是否仍为 true 决定保留或清理 worker。
 
 清理规则已在 6.2.2 描述，此处不再重复。
 
@@ -369,8 +369,8 @@ Mbps = bytes * 8 / seconds / 1_000_000
 
 该 endpoint 用于重置增量传输记忆。实现路径如下：
 
-1. 清空 `global_voxels`。
-2. 清空 `merged_data`。
+1. 清空 global_voxels。
+2. 清空 merged_data。
 3. 保留正在运行的订阅和 worker。
 
 清空后，下一批到达的体素会被视为首次出现，从而重新输出为新的增量点云帧。
@@ -381,9 +381,9 @@ Mbps = bytes * 8 / seconds / 1_000_000
 
 该 endpoint 返回最近一次可用的压缩增量点云帧。实现路径如下：
 
-1. 从 `merged_data` 读取缓存帧。
-2. 如果缓存存在，返回 `application/octet-stream` body。
-3. 统计本次响应 body 字节数，并累加到 `bytes_sent`，供状态监控任务计算出站带宽。
+1. 从 merged_data 读取缓存帧。
+2. 如果缓存存在，返回 application/octet-stream body。
+3. 统计本次响应 body 字节数，并累加到 bytes_sent，供状态监控任务计算出站带宽。
 4. 如果缓存不存在，返回空帧或业务约定的无数据响应。
 
 压缩帧结构已在 6.1.2 描述，此处不再重复。
@@ -392,7 +392,7 @@ Mbps = bytes * 8 / seconds / 1_000_000
 
 该 endpoint 返回每个无人机的最新轨迹点。实现路径如下：
 
-1. 从 `trajectories` 读取每个无人机 ID 对应的轨迹列表。
+1. 从 trajectories 读取每个无人机 ID 对应的轨迹列表。
 2. 取每条轨迹的最后一个点。
 3. 组装为 JSON 返回。
 
@@ -412,7 +412,7 @@ Mbps = bytes * 8 / seconds / 1_000_000
 
 该 endpoint 返回下载或长任务进度状态。实现路径很轻：
 
-1. 读取 `download_progress`。
+1. 读取 download_progress。
 2. 序列化为 JSON 返回。
 
 如果没有完整 fused map 下载流程，该状态可以作为预留结构，用于未来接入文件下载，任务排队或断点续传。
@@ -423,8 +423,8 @@ Mbps = bytes * 8 / seconds / 1_000_000
 
 该 endpoint 用于快速观察当前缓存帧的压缩效果。实现路径如下：
 
-1. 读取 `merged_data`。
-2. 解析头部中的 `point_count`。
+1. 读取 merged_data。
+2. 解析头部中的 point_count。
 3. 根据 `point_count * 12 bytes` 估算未压缩大小。
 4. 使用响应体长度或压缩 payload 长度计算压缩后大小。
 5. 返回压缩前大小，压缩后大小和压缩比。
@@ -438,9 +438,9 @@ Mbps = bytes * 8 / seconds / 1_000_000
 **实现路径：**
 1. 接收请求体中的原始 bytes。
 2. 如果长度不是 4 的倍数，则按测试策略截断或拒绝。
-3. 执行 `byte_shuffle`。
+3. 执行 byte_shuffle。
 4. 执行 Zstd 压缩和解压。
-5. 执行 `un_shuffle`。
+5. 执行 un_shuffle。
 6. 将还原结果与原始 bytes 对比。
 7. 返回完整性检查结果，压缩前大小，压缩后大小和压缩比。
 
@@ -462,10 +462,10 @@ python path/to/compression_integrity_test.py path/to/sample.pcd
 
 该 endpoint 返回服务状态和运行指标。实现路径如下：
 
-1. 读取 `current_bandwidth`。
+1. 读取 current_bandwidth。
 2. 读取 CPU 负载。
-3. 根据是否存在 `raw_merge_*` 订阅判断 `raw_merge` 为 `active` 或 `idle`。
-4. 将预留流状态，例如 `fused_download`，写入 `active_streams`。
+3. 根据是否存在 `raw_merge_*` 订阅判断 `raw_merge` 为 active 或 idle。
+4. 将预留流状态，例如 fused_download，写入 active_streams。
 5. 组装 JSON 返回。
 
 响应结构可以抽象为：
@@ -486,7 +486,7 @@ python path/to/compression_integrity_test.py path/to/sample.pcd
 
 ## 7. 文档生成
 
-可以内置 `generate_api_doc(config)` 之类的函数，用于从路由和配置生成接口文档。
+可以内置 generate_api_doc(config) 之类的函数，用于从路由和配置生成接口文档。
 
 触发方式有两种：
 

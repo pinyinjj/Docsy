@@ -43,7 +43,7 @@ flatpak run io.github.achetagames.epic_asset_manager
 
 ### 3.1 浏览器授权
 
-启动应用后，按照提示点击 `Open In Browser` 按钮。
+启动应用后，按照提示点击 Open In Browser 按钮。
 
 ![登录界面](/Docsy/images/eam-login.png)
 

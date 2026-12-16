@@ -20,7 +20,7 @@ draft: false
 - **WSL2 发行版**：Ubuntu 20.04 或更高版本
 - **PX4 版本**：1.16.0 stable
 - **AirSim 版本**：1.8.1
-- **PX4 源码路径**：`%USERPROFILE%\PX4\PX4-Autopilot`（或 `C:\Users\<Username>\PX4\PX4-Autopilot`）
+- **PX4 源码路径**：`%USERPROFILE%\PX4\PX4-Autopilot`（或 C:\Users\&lt;Username&gt;\PX4\PX4-Autopilot）
 
 
 ## 3. 自动端口开放配置
@@ -29,17 +29,17 @@ draft: false
 
 在 AirSim 的 SITL 文档中，开启 PX4 SITL 的命令为 `make px4_sitl_default none_iris`。在此模式下，PX4 默认绑定的地址（如 UDP 14550/14580 或 TCP 4560 等）**仅能同时接受一个连接**。
 
-当需要使用多个设备（如 QGroundControl, MAVSDK, MAVROS 等）同时连接 SITL 飞控时，需要在 PX4 命令行中手动执行开启端口的命令（如 `mavlink start -u 14550 -o 14550` 等）才能打开另一个端口。
+当需要使用多个设备（如 QGroundControl, MAVSDK, MAVROS 等）同时连接 SITL 飞控时，需要在 PX4 命令行中手动执行开启端口的命令（如 mavlink start -u 14550 -o 14550 等）才能打开另一个端口。
 
 经测试，**可能因 WSL2 的网络配置特殊性**，在 WSL2 上同时部署 **MAVLink Router** 或 **MAVProxy** 均不能实现在真实的机载计算机上实现的串口/端口路由功能。当需要使用多个设备连接 SITL 飞控时，每次启动飞控就需要手动开启多个端口，特别麻烦。
 
 ### 3.2 修改 rcS 启动脚本实现自动开启多个端口
 
-通过在 PX4 的启动脚本 `rcS` 中添加 `mavlink start` 命令，可以在每次编译和启动时自动开启多个 MAVLink 端口，实现多个设备同时连接。这在需要同步进行可视化或多智能体控制无人机的仿真场景下十分有用。如果某个设备只需要收到 `MAVLink` 数据，而无需发出控制命令到飞控，则仅需通过 `QGroundControl` 的 MAVLink 转发或其他方式转发即可。
+通过在 PX4 的启动脚本 rcS 中添加 `mavlink start` 命令，可以在每次编译和启动时自动开启多个 MAVLink 端口，实现多个设备同时连接。这在需要同步进行可视化或多智能体控制无人机的仿真场景下十分有用。如果某个设备只需要收到 MAVLink 数据，而无需发出控制命令到飞控，则仅需通过 QGroundControl 的 MAVLink 转发或其他方式转发即可。
 
 **文件路径**：`%USERPROFILE%\PX4\PX4-Autopilot\ROMFS\px4fmu_common\init.d-posix\rcS`
 
-在 `rcS` 文件中添加以下内容（建议在文件末尾，MAVLink 相关配置部分之后添加）：
+在 rcS 文件中添加以下内容（建议在文件末尾，MAVLink 相关配置部分之后添加）：
 
 ```bash
 # 开启额外的 MAVLink UDP 端口
@@ -55,10 +55,10 @@ mavlink start -u 14540 -o 14540 -t <MAVSDK服务器IP> -r 1000000
 
 **命令参数说明**：
 
-- `-u <端口>`：指定本地 UDP 端口，PX4 在此端口上监听和发送数据
-- `-o <端口>`：指定远程 UDP 端口（通常与本地端口相同）
+- -u <端口>：指定本地 UDP 端口，PX4 在此端口上监听和发送数据
+- -o <端口>：指定远程 UDP 端口（通常与本地端口相同）
 - `-t <IP地址>`：指定伙伴 IP 地址（可选，用于指定数据发送的目标 IP）。使用此参数可以将 MAVLink 数据直接发送到指定 IP 地址的设备，实现与多个不同设备的定向连接
-- `-r <速率>`：设置最大发送数据速率（字节/秒），`1000000` 表示 1MB/s
+- -r <速率>：设置最大发送数据速率（字节/秒），1000000 表示 1MB/s
 
 ### 3.3 验证端口开启状态
 

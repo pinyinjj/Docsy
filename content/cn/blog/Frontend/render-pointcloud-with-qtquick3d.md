@@ -61,7 +61,7 @@ graph TD
 * 点云拉取：`GET /api/pointcloud/raw_merge`
 * 多机轨迹：`GET /api/trajectory`
 
-为保证实时渲染性能，点云流二进制包头设定 12 字节私有头部，包含 pointCount (uint32_t) 与 serverTimestamp (uint64_t)。C++ 处理层通过多级中间缓冲（包括 `QByteArray` 原始数据，`Zstd` 解压缓冲，`std::vector` 临时浮点数组等）逐步解析。系统通过 `setVertexData` 方法将顶点数据映射至 GPU 的 VBO 中。
+为保证实时渲染性能，点云流二进制包头设定 12 字节私有头部，包含 pointCount (uint32_t) 与 serverTimestamp (uint64_t)。C++ 处理层通过多级中间缓冲（包括 QByteArray 原始数据，Zstd 解压缓冲，std::vector 临时浮点数组等）逐步解析。系统通过 `setVertexData` 方法将顶点数据映射至 GPU 的 VBO 中。
 
 > **当前限制**：当前协议层缺少 Magic Number，版本号及 CRC 校验。`ZSTD_decompress` 的返回大小目前未严格校验是否等于期望的 pointCount 尺寸，在工业级部署中需补充相关鲁棒性逻辑。
 
@@ -99,7 +99,7 @@ graph TD
 1. **网络丢包导致的错误扩散**：标准差分编码强依赖前一状态 ($X_i = X_{i-1} + \Delta_i$)。若中间丢失一包，接收方缺失基准，后续解算的绝对坐标将发生严重偏差，直至系统重新同步。
 2. **浮点数精度累积漂移**：对 `Float32` 或 `Float64` 类型进行连续加减法差分会产生截断误差。随差分次数累积，微小误差叠加会导致坐标产生肉眼可见的漂移。
 
-> **工程建议**：实时点云流应优先采用 `SoA` 布局配合 `Zstd` 压缩；完整离线地图包（无需考虑丢包且可对坐标预排序）则可使用 **原始点云 (SoA 布局) $\rightarrow$ 差分编码 (预处理) $\rightarrow$ Zstd 压缩** 流程。该组合下通常可达到 10 倍至 15 倍（约 $90\%$ ~ $93\%$ 体积缩减）的极限压缩率。
+> **工程建议**：实时点云流应优先采用 `SoA` 布局配合 Zstd 压缩；完整离线地图包（无需考虑丢包且可对坐标预排序）则可使用 **原始点云 (SoA 布局) $\rightarrow$ 差分编码 (预处理) $\rightarrow$ Zstd 压缩** 流程。该组合下通常可达到 10 倍至 15 倍（约 $90\%$ ~ $93\%$ 体积缩减）的极限压缩率。
 
 ### 2.4 精度漂移与错误扩散的工程解决方案
 

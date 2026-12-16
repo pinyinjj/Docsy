@@ -45,7 +45,7 @@ Making AppRun file executable:  /project/build/AppDir/AppRun
 ./build/AppDir/AppRun
 ```
 
-- 应用打开后，点击左上角图标，在下拉框底部可见版本号为 `v5.0.6 64bit`，以此确认构建版本正确。
+- 应用打开后，点击左上角图标，在下拉框底部可见版本号为 v5.0.6 64bit，以此确认构建版本正确。
 
 ### 常用工具与别名（可选）
 - 为避免私有仓库配置繁琐，可使用 GitHub Desktop（Linux AppImage 版本）。
@@ -71,11 +71,11 @@ github   # 打开 GitHub Desktop for Linux
 ```
 
 ### 开发工作流
-- 每次新增功能或修复请创建独立分支；不要直接推送到 `main`。
+- 每次新增功能或修复请创建独立分支；不要直接推送到 main。
 - 修改代码后，重复执行 `./deploy/docker/run-docker-ubuntu.sh` 进行增量构建与验证。
 
 ### 常见问题
-- 子模块缺失：确保使用 `--recursive` 克隆；若仓库体积明显小于 400MB，请重新克隆。
+- 子模块缺失：确保使用 --recursive 克隆；若仓库体积明显小于 400MB，请重新克隆。
 - 构建失败：优先对照官方容器构建指南，确认本地 Docker 环境与网络条件正常。
 
 ### 参考文档

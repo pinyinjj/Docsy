@@ -14,7 +14,7 @@ weight: 10
 
 - **操作系统**：Ubuntu / Debian / WSL / macOS / Windows
 - **Python**：3.10 或更高版本
-- **系统依赖**：`ffmpeg`（Whisper 处理音频文件必需）
+- **系统依赖**：ffmpeg（Whisper 处理音频文件必需）
 
 ### 1.2 安装系统依赖
 
@@ -55,7 +55,7 @@ Whisper 提供多种模型，可根据需求选择：
 | `medium` | 7.69亿 | 较慢 | 较高 | 高准确度需求 |
 | `large` | 15.5亿 | 最慢 | 最高 | 专业转录 |
 
-**本项目使用 `tiny` 模型**，适合实时语音交互场景。
+**本项目使用 tiny 模型**，适合实时语音交互场景。
 
 ## 3. 核心功能实现
 
@@ -105,7 +105,7 @@ async def process_audio_file(audio_content: bytes, filename: str):
 ```
 
 **支持的音频格式：**
-- `.mp3`, `.wav`, `.flac`, `.m4a`, `.ogg`, `.webm`, `.mpeg`, `.mp4`
+- `.mp3`, .wav, `.flac`, .m4a, `.ogg`, .webm, `.mpeg`, .mp4
 
 > **注意**：Whisper 会自动通过 ffmpeg 处理各种音频格式，无需手动转换。确保系统已安装 ffmpeg。
 

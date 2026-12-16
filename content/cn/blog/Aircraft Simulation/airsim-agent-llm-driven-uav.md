@@ -113,9 +113,9 @@ client.enableApiControl(False)
 
 - 相机与类型
 
-  - 位置：`front_center`/`front_right`/`front_left`/`bottom_center`/`back_center`（兼容旧 ID `"0"~"4"`)。
+  - 位置：`front_center`/`front_right`/`front_left`/bottom_center/`back_center`（兼容旧 ID "0"~"4")。
 
-  - 类型：`Scene`，`DepthPlanar`，`DepthPerspective`，`DepthVis`，`Segmentation`，`SurfaceNormals`，`Infrared` 等。
+  - 类型：Scene，DepthPlanar，DepthPerspective，DepthVis，Segmentation，SurfaceNormals，Infrared 等。
 
 - 采集示例（OpenCV + Matplotlib）
 
@@ -141,7 +141,7 @@ client.armDisarm(False); client.enableApiControl(False)
 
 - 注意事项
 
-  - 并发：多线程/多进程均可，但每个线程/进程需独立创建 `MultirotorClient`，不可共享。
+  - 并发：多线程/多进程均可，但每个线程/进程需独立创建 MultirotorClient，不可共享。
 
   - 显示：Notebook 用 Matplotlib；桌面窗口显示可用 `a_cv2_imshow_thread`。
   
@@ -157,7 +157,7 @@ client.armDisarm(False); client.enableApiControl(False)
 
 - 控制要点
 
-  - 在 API 调用中通过 `vehicle_name="UAV1"`（或 `"UAV2"`, `"UAV3"`）区分不同无人机。
+  - 在 API 调用中通过 `vehicle_name="UAV1"`（或 "UAV2", "UAV3"）区分不同无人机。
 
   - 示例（并发起飞/定高）：
 
@@ -182,17 +182,17 @@ for i in range(3):
  
 ### 1.6 快速上手流程
 
-1) conda 创建 `airsim_agent`（Python 3.10），安装 `jupyterlab`。  
+1) conda 创建 `airsim_agent`（Python 3.10），安装 jupyterlab。  
 
 2) 克隆[Airsim Agent](https://github.com/maris205/airsim_agent)仓库，打开项目根目录。  
 
-3) 下载 PromptCraft-Robotics 场景并解压运行：`https://github.com/microsoft/PromptCraft-Robotics/releases/tag/1.0.0`  
+3) 下载 PromptCraft-Robotics 场景并解压运行：https://github.com/microsoft/PromptCraft-Robotics/releases/tag/1.0.0  
 
 4) 在 `1-airsim_basic/3-airsim_basic.ipynb` 执行连接/起飞/轨迹/降落。  
 
 5) 在 `1-airsim_basic/4-airsim_camera.ipynb` 采集与显示图像。  
 
-6) 复制 `1-airsim_basic/settings.json` 至用户目录，按需多机控制。
+6) 复制 1-airsim_basic/settings.json 至用户目录，按需多机控制。
 - 
 
 ## 2. 指令封装和OpenAI SDK调用
@@ -202,19 +202,19 @@ for i in range(3):
 
 - **封装规则**
 
-  - **语义化接口**：内部隐藏 **NED 坐标** 转换，对外使用直观语义（如 `fly_to([x,y,正高度])` 自动处理 Z 符号）
+  - **语义化接口**：内部隐藏 **NED 坐标** 转换，对外使用直观语义（如 fly_to([x,y,正高度]) 自动处理 Z 符号）
 
-  - **功能原子化**：每个方法只做一件事（如 `takeoff`，`land`，`set_yaw`，`fly_to`）
+  - **功能原子化**：每个方法只做一件事（如 takeoff，land，set_yaw，fly_to）
 
-  - **参数/返回标准化**：统一使用简单类型（如 `get_drone_position()->[x,y,z]`，`get_yaw()->角度`）
+  - **参数/返回标准化**：统一使用简单类型（如 get_drone_position()->[x,y,z]，get_yaw()->角度）
 
-  - **异步转同步**：统一 `.join()`，保证顺序执行，减少并发不确定性
+  - **异步转同步**：统一 .join()，保证顺序执行，减少并发不确定性
 
-  - 异常与缺省：适度重试/返回安全缺省值（如 `get_position` 等待对象可用）
+  - 异常与缺省：适度重试/返回安全缺省值（如 get_position 等待对象可用）
 
-  - **单位一致性**：内部弧度/角度转换，对外一律角度（如 `get_yaw()` 返回“度”）
+  - **单位一致性**：内部弧度/角度转换，对外一律角度（如 get_yaw() 返回“度”）
 
-  - **对象别名映射**：`objects_dict` 统一自然语言到 UE 对象名（如 `"car"->"StaticMeshActor_10"`)
+  - **对象别名映射**：objects_dict 统一自然语言到 UE 对象名（如 "car"->"StaticMeshActor_10")
 
 - 对象映射`{"turbine1":"BP_Wind_Turbines_C_1","car":"StaticMeshActor_10","solarpanels":"StaticMeshActor_146",...}`
 
@@ -250,7 +250,7 @@ class AirSimWrapper:
 
   - **NED 坐标统一语义**：向上飞 Z 减小；封装中已处理，外部仅关注“正高度”表达
 
-  - **顺序控制**：连续动作务必 `.join()`；复杂流程拆小步更稳健
+  - **顺序控制**：连续动作务必 .join()；复杂流程拆小步更稳健
 
 ### 2.2 OpenAI 等 SDK 调用
 
@@ -280,9 +280,9 @@ print(completion.choices[0].message.content)
 
 - **角色与多轮对话**
 
-  - **`system`**：设定身份/约束（如仅输出 Python 代码块）
+  - **system**：设定身份/约束（如仅输出 Python 代码块）
 
-  - **`assistant`**：历史回复纳入 `messages` 维护上下文
+  - **assistant**：历史回复纳入 messages 维护上下文
 
   - **截断策略**：`messages = chat_history[-10:]` 控制 Token 消耗
 
@@ -345,11 +345,11 @@ aw.get_position(object_name) -> [x,y,z]
 
 - **内容关键点**
 
-  - **角色设定**：仅输出 Python 代码块；允许 `math`，`numpy`；使用已定义的 `aw` 对象
+  - **角色设定**：仅输出 Python 代码块；允许 math，numpy；使用已定义的 aw 对象
 
   - **函数白名单**：列出 `aw.takeoff/land/fly_to/get_position/get_drone_position/set_yaw/...` 的参数与返回
 
-  - **对象映射**：提供“中文目标名 ↔ 英文内部名”（与 `objects_dict` 同步），如“汽车 ↔ car”
+  - **对象映射**：提供“中文目标名 ↔ 英文内部名”（与 objects_dict 同步），如“汽车 ↔ car”
 
   - **坐标语义**：声明 **NED** 规则与“向上/Z 减小”的高度表达；给出相对运动示例（YZ 平面、三角函数）
 
@@ -357,7 +357,7 @@ aw.get_position(object_name) -> [x,y,z]
 
   - **风控约束**：禁止文件/网络/系统命令；只调用白名单函数
 
-- **示例（节选，`prompts/aisim_lession24.txt`）**
+- **示例（节选，prompts/aisim_lession24.txt）**
 
 ```text
 以下函数可用：
@@ -380,7 +380,7 @@ aw.takeoff()
 
   - `AirSimAgent(knowledge_prompt="prompts/aisim_lession24.txt", system_prompts="system_prompts/airsim_basic_cn.txt")`
 
-  - 更新知识库后，重新初始化 `AirSimAgent` 生效
+  - 更新知识库后，重新初始化 AirSimAgent 生效
 
 - **编写建议**
 
@@ -388,11 +388,11 @@ aw.takeoff()
 
   - **可维护**：分文件管理场景/任务；统一对象命名与坐标规则
 
-  - **一致性**：与 `airsim_wrapper.py` 方法签名、`objects_dict` 保持一致
+  - **一致性**：与 `airsim_wrapper.py` 方法签名、objects_dict 保持一致
 
 ### 2.4 基本飞行控制示例
 
-- **Agent 封装（`airsim_agent.py`）**
+- **Agent 封装（airsim_agent.py）**
 
 ```python
 from openai import OpenAI
@@ -442,7 +442,7 @@ aw.fly_to(target)
 
 - **典型步骤**
 
-  - 靠近 `turbine1`/`turbine2`，沿 X 轴保持距离；设置高度（**Z 为负表示上方**）
+  - 靠近 turbine1/turbine2，沿 X 轴保持距离；设置高度（**Z 为负表示上方**）
 
   - 叶片检查：上/右下/左下等相对位移，使用三角函数在 **YZ 平面** 规划
 
@@ -497,7 +497,7 @@ aw.fly_to(target)
 
 - **知识外置与结构化输出**
 
-  - 将函数白名单、对象映射、NED 规则等固定知识放入 `system_prompts/` 与 `prompts/`，**仅初始化注入一次**。
+  - 将函数白名单、对象映射、NED 规则等固定知识放入 system_prompts/ 与 prompts/，**仅初始化注入一次**。
 
   - 强制**仅输出代码块**或**结构化 JSON**，弱化自然语言解释，减少无效 Token。
 
@@ -575,22 +575,22 @@ print(resp.choices[0].message.content)  # 目标列表
 #### 视觉：深度相机定位
 
 **原理与实现**
-在 AirSim 中，我们无需模拟复杂的双目立体匹配，因为其渲染引擎能直接生成像素级的深度图，这极大地简化了定位过程。AirSim 提供两种主要的深度图类型：`DepthPlanar` 和 `DepthPerspective`。
-- **`DepthPlanar`**：图中每个像素的值代表该点到相机**投影平面**的垂直距离。
+在 AirSim 中，我们无需模拟复杂的双目立体匹配，因为其渲染引擎能直接生成像素级的深度图，这极大地简化了定位过程。AirSim 提供两种主要的深度图类型：DepthPlanar 和 DepthPerspective。
+- **DepthPlanar**：图中每个像素的值代表该点到相机**投影平面**的垂直距离。
 
-- **`DepthPerspective`**：图中每个像素的值代表该点到相机**光心**（即相机本身）的直线距离。
+- **DepthPerspective**：图中每个像素的值代表该点到相机**光心**（即相机本身）的直线距离。
 
 结合这两种深度图，我们可以精确计算出任何一个像素点相对于相机的三维坐标。具体流程是：
 
 1. 使用目标检测模型（如 GroundingDINO）在彩色图中找到目标的边界框（Bbox）。
 
-2. 取边界框的中心点 `(cx, cy)` 作为目标在图像上的位置。
+2. 取边界框的中心点 (cx, cy) 作为目标在图像上的位置。
 
-3. 从 `DepthPlanar` 图中查询 `(cx, cy)` 处的深度值 `d_plane`。
+3. 从 DepthPlanar 图中查询 (cx, cy) 处的深度值 `d_plane`。
 
-4. 从 `DepthPerspective` 图中查询 `(cx, cy)` 处的深度值 `d_cam`（这即是目标到相机的直线距离）。
+4. 从 DepthPerspective 图中查询 (cx, cy) 处的深度值 d_cam（这即是目标到相机的直线距离）。
 
-5. 利用 `d_plane` 和 `d_cam`，通过三角关系计算出目标相对于相机中心线的偏航角。
+5. 利用 d_plane 和 d_cam，通过三角关系计算出目标相对于相机中心线的偏航角。
 ```python
 # 视觉：单目深度估计 → 距离/角度
 scene, depth_planar, depth_persp = sensor.capture_multi()
@@ -740,7 +740,7 @@ else:
 
 - **自动化构建流程**
 
-  - **装饰器标记**：以 `@tool` 等装饰器标记需暴露给大模型的函数，作为自动化扫描的入口。
+  - **装饰器标记**：以 @tool 等装饰器标记需暴露给大模型的函数，作为自动化扫描的入口。
 
   - **静态/动态解析**：通过代码内省（Introspection）或静态分析，提取函数签名、Type Hint、结构化文档字符串（Docstrings）与对象映射字典。
 
@@ -748,9 +748,9 @@ else:
 
 ### 6.2 自动化实现示例
 
-- **第一步：规范化功能代码（`airsim_smol_wrapper.py` 的范式）**
+- **第一步：规范化功能代码（airsim_smol_wrapper.py 的范式）**
 
-  - 使用 `@tool` 装饰器、类型提示和结构化文档字符串。
+  - 使用 @tool 装饰器、类型提示和结构化文档字符串。
 
 ```python
 # smolagents 的 @tool 或自定义装饰器
@@ -794,9 +794,9 @@ def fly_to(point: Tuple[float, float, float, float]) -> str:
     return "成功"
 ```
 
-- **第二步：编写知识库生成脚本（`generate_kb.py`）**
+- **第二步：编写知识库生成脚本（generate_kb.py）**
 
-  - 使用 `inspect` 解析模块，`docstring_parser` 解析文档。
+  - 使用 inspect 解析模块，`docstring_parser` 解析文档。
 ```python
 import inspect
 import docstring_parser
@@ -891,7 +891,7 @@ if __name__ == "__main__":
 
 - **机器的视角**：功能框架与知识库只接受精确、结构化的函数调用。
 
-  - **精确指令示例**：`aw.fly_to([10.5, -3.2, -5.0])`，`aw.detect("duck")`。
+  - **精确指令示例**：aw.fly_to([10.5, -3.2, -5.0])，`aw.detect("duck")`。
 
 - **核心矛盾**：如何将用户的模糊意图，自动翻译并分解为一系列精确、有序的原子操作（函数调用）集合。
 
@@ -925,7 +925,7 @@ if __name__ == "__main__":
 
   1. **意图/实体**：`意图=找到`，`实体=小鸭子`。
 
-  2. **知识库查询**：我知道 `小鸭子` 对应 `duck`。我有 `detect(object_names)` 工具可以检测目标，`turn_left()` 和 `turn_right()` 可以改变朝向。
+  2. **知识库查询**：我知道 小鸭子 对应 duck。我有 `detect(object_names)` 工具可以检测目标，`turn_left()` 和 `turn_right()` 可以改变朝向。
 
   3. **任务分解（宏组合）**
 
@@ -933,7 +933,7 @@ if __name__ == "__main__":
 
        - (a) 以当前位置为中心，向左旋转 30 度。
 
-       - (b) 调用 `detect("duck")` 查看是否在视野内。
+       - (b) 调用 detect("duck") 查看是否在视野内。
 
        - (c) 如果检测到，记录其位置信息，任务成功。
 
@@ -968,11 +968,11 @@ if not duck_found:
 
   1. **意图/实体**：`意图=检查`，`实体=第一个风力发电机`。
 
-  2. **知识库查询**：`第一个风力发电机` 映射到 `turbine1`。`检查` 是个复杂动作，没有直接对应的工具。但我有 `get_position()` 和 `fly_path()`。我可以规划一个环绕飞行的路径来实现“检查”。
+  2. **知识库查询**：第一个风力发电机 映射到 turbine1。检查 是个复杂动作，没有直接对应的工具。但我有 `get_position()` 和 `fly_path()`。我可以规划一个环绕飞行的路径来实现“检查”。
 
   3. **任务分解（宏组合）**
 
-     - (a) 调用 `get_position("turbine1")` 获取目标中心点 `(cx, cy, cz)`。
+     - (a) 调用 get_position("turbine1") 获取目标中心点 (cx, cy, cz)。
 
      - (b) 定义一个环绕半径（如 15 米）和检查高度（如目标高度）。
 
@@ -980,9 +980,9 @@ if not duck_found:
 
      - (d) 调用 `fly_to()` 飞到第一个航点。
 
-     - (e) 调用 `fly_path()` 按顺序飞越所有航点，完成环绕检查。
+     - (e) 调用 fly_path() 按顺序飞越所有航点，完成环绕检查。
 
-     - (f) (可选) 在飞行过程中，周期性调用 `watch("详细描述叶片状态")` 进行多模态观察。
+     - (f) (可选) 在飞行过程中，周期性调用 watch("详细描述叶片状态") 进行多模态观察。
 
   4. **代码生成**
 
@@ -1019,7 +1019,7 @@ print("已完成对风力发电机1的环绕检查。")
 
 - **动态适应性**：通过**观察-规划-执行**的闭环，Agent 能根据环境变化和执行结果调整策略，表现出更高的智能和鲁棒性。
 
-- **框架支持**：`smol-agents`，`LangChain`，`AutoGen` 等框架为此类智能体的构建提供了强大的工程支持，包括工具注册（如 `@tool`），规划逻辑和执行循环。
+- **框架支持**：smol-agents，LangChain，AutoGen 等框架为此类智能体的构建提供了强大的工程支持，包括工具注册（如 @tool），规划逻辑和执行循环。
 
 ## 8. 语音指令
 ### 8.1 必要性
@@ -1042,9 +1042,9 @@ print("已完成对风力发电机1的环绕检查。")
 
 3.  **知识库查询与任务规划**：智能体查询已构建的知识库，理解文本指令的意图，并将其分解为一系列精确的、可执行的原子步骤（宏组合）。
 
-4.  **代码生成**：智能体将规划好的步骤序列，生成符合功能框架（如`aw.*`）的Python代码。
+4.  **代码生成**：智能体将规划好的步骤序列，生成符合功能框架（如aw.*）的Python代码。
 
-5.  **代码执行**：执行生成的代码，通过已封装的`AirSimWrapper`或`smol-agent tools`与无人机仿真环境交互。
+5.  **代码执行**：执行生成的代码，通过已封装的AirSimWrapper或smol-agent tools与无人机仿真环境交互。
 
 6.  **（可选）语音合成 (TTS - Text to Speech)**：将执行结果或需要澄清的问题，合成为语音，向用户播报，形成交互闭环。
 

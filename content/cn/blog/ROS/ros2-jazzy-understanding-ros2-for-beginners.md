@@ -32,7 +32,7 @@ ros2 run <package_name> <executable_name>
 ros2 run demo_nodes_cpp talker
 ```
 
-其中 `demo_nodes_cpp` 是包名字，`talker` 是可执行文件名。
+其中 demo_nodes_cpp 是包名字，talker 是可执行文件名。
 
 ### 1.2 查看 node 列表
 
@@ -54,7 +54,7 @@ ros2 node list
 ros2 run turtlesim turtlesim_node --ros-args --remap __node:=my_turtle
 ```
 
-上述命令中 `--remap __node:=my_turtle` 将 node 名称定义为 `my_turtle`，通过 `ros2 node list` 应该也可以看到这个新建的实例 `/my_turtle`。
+上述命令中 `--remap __node:=my_turtle` 将 node 名称定义为 my_turtle，通过 `ros2 node list` 应该也可以看到这个新建的实例 `/my_turtle`。
 
 ### 1.4 查看 node 信息
 
@@ -90,7 +90,7 @@ topic 是在 node 之间以及系统不同部分之间移动数据的主要方�
 
 ### 2.1 使用 rqt_graph 检查通信状态
 
-通过 `rqt_graph` 可以可视化检查当前 ROS 2 系统的通信状态：
+通过 rqt_graph 可以可视化检查当前 ROS 2 系统的通信状态：
 
 1. 打开第一个终端，启动 talker node：
 
@@ -110,9 +110,9 @@ ros2 run demo_nodes_cpp listener
 ros2 run rqt_graph rqt_graph
 ```
 
-可以看到 talker 和 listener 通过 `/chatter` 这个 topic 建立通信。node 正在向 topic 发布数据，并且该 node 订阅了该 topic 以接收数据。
+可以看到 talker 和 listener 通过 /chatter 这个 topic 建立通信。node 正在向 topic 发布数据，并且该 node 订阅了该 topic 以接收数据。
 
-`rqt_graph` 的突出显示功能在检查具有许多 node 和 topic 以多种不同方式连接的更复杂的系统时非常有用。
+rqt_graph 的突出显示功能在检查具有许多 node 和 topic 以多种不同方式连接的更复杂的系统时非常有用。
 
 ![rqt_graph 可视化](/Docsy/images/rqt_gragh.png)
 
@@ -179,7 +179,7 @@ ros2 topic echo /chatter
 
 ### 2.5 查看接口/数据结构
 
-在前面运行过了 `ros2 topic list -t` 后，得知了 `/chatter` 的接口为 `[std_msgs/msg/String]`。
+在前面运行过了 `ros2 topic list -t` 后，得知了 /chatter 的接口为 `[std_msgs/msg/String]`。
 
 运行以下命令查看接口定义：
 
@@ -198,7 +198,7 @@ ros2 interface show std_msgs/msg/String
 string data
 ```
 
-可以得知为字符串数据结构，字段为 `data`。
+可以得知为字符串数据结构，字段为 data。
 
 ### 2.6 发布 topic 消息
 
@@ -208,7 +208,7 @@ string data
 ros2 topic pub <topic_name> <msg_type> '<args>'
 ```
 
-`<args>` 是要传递给 topic 的实际数据，采用正确的数据结构。如上 interface 为 `string data` 时，`data` 就是构建 YAML 字符串的 key。
+`<args>` 是要传递给 topic 的实际数据，采用正确的数据结构。如上 interface 为 string data 时，data 就是构建 YAML 字符串的 key。
 
 如下几种方式都可以发布：
 
@@ -234,13 +234,13 @@ ros2 topic pub /chatter std_msgs/msg/String
 
 #### 消息的时间戳
 
-当发布带时间戳的消息时，`pub` 有两种方法可以自动填充当前时间。对于带有 `std_msgs/msg/Header` 的消息，可以将 header 字段设置为 `auto` 来填充 stamp 字段。
+当发布带时间戳的消息时，pub 有两种方法可以自动填充当前时间。对于带有 `std_msgs/msg/Header` 的消息，可以将 header 字段设置为 auto 来填充 stamp 字段。
 
 ```bash
 ros2 topic pub /chatter std_msgs/msg/String "{header: \"auto\", data: 'Hello from manual pub.'}"
 ```
 
-此时会报错，因为 `std_msgs/msg/String` 类型没有 header 字段。
+此时会报错，因为 std_msgs/msg/String 类型没有 header 字段。
 
 ### 2.7 查询 topic 发布频率
 
@@ -297,7 +297,7 @@ Message size mean: 28 B min: 28 B max: 28 B
 ros2 topic find <topic_type>
 ```
 
-根据前文可以得知，`topic_type` 为 `ros2 topic list -t` 返回的括号中的内容，例如 `std_msgs/msg/String`。
+根据前文可以得知，topic_type 为 ros2 topic list -t 返回的括号中的内容，例如 std_msgs/msg/String。
 
 执行：
 
@@ -313,7 +313,7 @@ ros2 topic find std_msgs/msg/String
 
 ## 3. 总结
 
-node 通过 topic 发布信息，允许任意数量的其他 node 订阅和访问该信息。笔记中使用 `rqt_graph` 和命令行工具检查了 topic 上多个 node 之间的连接。由此，可以初步理解数据如何在 ROS 2 系统中移动。
+node 通过 topic 发布信息，允许任意数量的其他 node 订阅和访问该信息。笔记中使用 rqt_graph 和命令行工具检查了 topic 上多个 node 之间的连接。由此，可以初步理解数据如何在 ROS 2 系统中移动。
 
 ---
 

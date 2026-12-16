@@ -26,7 +26,7 @@ draft: false
 
 Windows 会为每张网络接口维护一个 `InterfaceMetric`。当系统需要访问外部网络时，通常会优先选择跃点数更低的网卡。
 
-> `InterfaceMetric` 是 Windows 网络接口的优先级指标。数值越小，优先级越高；数值越大，优先级越低。在多网卡环境中，如果连接交换机或封闭局域网的副网卡优先级过高，系统可能把默认流量错误地交给它处理。
+> InterfaceMetric 是 Windows 网络接口的优先级指标。数值越小，优先级越高；数值越大，优先级越低。在多网卡环境中，如果连接交换机或封闭局域网的副网卡优先级过高，系统可能把默认流量错误地交给它处理。
 
 Tailscale 依赖系统路由和本地网络栈完成连接。如果 Windows 把默认出口选到了无法访问互联网的副网卡，Tailscale daemon 就可能出现初始化慢, 打洞失败或节点间连接不稳定。
 
@@ -54,13 +54,13 @@ Windows 默认启用自动跃点数。它会根据链路速度等因素自动推
 2. 枚举当前启用的 IPv4 网络接口
 3. 让用户选择真正连接互联网的主网卡
 4. 让用户选择用于交换机或局域网的副网卡
-5. 将主网卡 `InterfaceMetric` 设置为 `10`
-6. 将副网卡 `InterfaceMetric` 设置为 `50`
+5. 将主网卡 InterfaceMetric 设置为 `10`
+6. 将副网卡 InterfaceMetric 设置为 50
 7. 清理 DNS 缓存
 8. 重启 `Tailscale` 服务
 9. 输出当前 `tailscale status` 状态
 
-其中 `10` 表示主网卡优先级更高，`50` 表示副网卡仍可访问但不抢占默认出口。脚本只修改 IPv4 接口跃点数，清理 DNS 缓存，并重启 `Tailscale` 服务；不会删除 IP 地址, 网关, DNS 服务器或 Tailscale 配置。`Set-NetIPInterface` 写入的是系统网络接口配置，重启后仍会保留。
+其中 10 表示主网卡优先级更高，50 表示副网卡仍可访问但不抢占默认出口。脚本只修改 IPv4 接口跃点数，清理 DNS 缓存，并重启 Tailscale 服务；不会删除 IP 地址, 网关, DNS 服务器或 Tailscale 配置。`Set-NetIPInterface` 写入的是系统网络接口配置，重启后仍会保留。
 
 ### 3.1 适用场景
 
@@ -105,7 +105,7 @@ Set-NetIPInterface -InterfaceIndex 12 -AddressFamily IPv4 -InterfaceMetric 10 -A
 Set-NetIPInterface -InterfaceIndex 18 -AddressFamily IPv4 -InterfaceMetric 50 -AutomaticMetric Disabled
 ```
 
-其中 `12` 需要替换为主网卡 `InterfaceIndex`，`18` 需要替换为副网卡 `InterfaceIndex`。
+其中 12 需要替换为主网卡 InterfaceIndex，18 需要替换为副网卡 InterfaceIndex。
 
 如需恢复 Windows 自动管理跃点数，可以执行：
 
@@ -146,4 +146,4 @@ ssh user@100.x.y.z
 Get-NetIPInterface -AddressFamily IPv4 | Sort-Object InterfaceMetric
 ```
 
-确认互联网主网卡的 `InterfaceMetric` 为 `10`，副网卡的 `InterfaceMetric` 为 `50`。
+确认互联网主网卡的 InterfaceMetric 为 10，副网卡的 InterfaceMetric 为 50。

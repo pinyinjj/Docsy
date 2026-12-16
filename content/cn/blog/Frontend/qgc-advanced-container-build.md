@@ -51,8 +51,8 @@ weight: 10
 
 **架构支持：**
 构建同时支持两种架构：
-- `armeabi-v7a`（32位 ARM）
-- `arm64-v8a`（64位 ARM）
+- armeabi-v7a（32位 ARM）
+- arm64-v8a（64位 ARM）
 
 **Android 版本支持：**
 
@@ -222,7 +222,7 @@ keytool -list -v -keystore "$KEYSTORE_PATH" -storepass "$STORE_PASSWORD" | head 
    ```
 
 2. **修改脚本配置：**
-   - 编辑 `KEY_PASSWORD` 和 `STORE_PASSWORD` 为您的密码
+   - 编辑 KEY_PASSWORD 和 STORE_PASSWORD 为您的密码
    - 根据需要修改 DN 信息（组织名称、城市等）
 
 3. **运行脚本：**
@@ -298,7 +298,7 @@ docker rmi qgc-android-docker
 
 **构建输出：**
 - 路径：`build/AppDir/usr/bin/`
-- 可执行文件：`QGroundControl`
+- 可执行文件：QGroundControl
 
 **运行：**
 ```bash
@@ -355,7 +355,7 @@ ls -la build/AppDir/usr/bin/QGroundControl
 ### 3.2 构建参数
 
 CMake 配置参数：
-- `CMAKE_BUILD_TYPE=Release` - 发布版本
+- CMAKE_BUILD_TYPE=Release - 发布版本
 - `QT_ANDROID_BUILD_ALL_ABIS=OFF` - 仅构建指定架构
 - `QT_ANDROID_ABIS="armeabi-v7a;arm64-v8a"` - 32位和64位ARM
 - `QT_ANDROID_SIGN_APK=ON` - 启用APK签名
@@ -367,7 +367,7 @@ CMake 配置参数：
 
 ### 4.1 Android 构建脚本
 
-以下是修改版的 Android 构建脚本 `run-docker-android.sh`：
+以下是修改版的 Android 构建脚本 run-docker-android.sh：
 
 ```bash
 #!/usr/bin/env bash
@@ -546,7 +546,7 @@ echo "============================================"
 
 **对应的 Dockerfile：**
 
-以下是 Android 构建使用的 `Dockerfile-build-android`：
+以下是 Android 构建使用的 Dockerfile-build-android：
 
 ```dockerfile
 FROM ubuntu:22.04
@@ -759,7 +759,7 @@ CMD echo "=== Build Environment Verification ===" && \
 
 ### 4.2 Ubuntu 构建脚本
 
-以下是修改版的 Ubuntu 构建脚本 `run-docker-ubuntu.sh`：
+以下是修改版的 Ubuntu 构建脚本 run-docker-ubuntu.sh：
 
 ```bash
 #!/usr/bin/env bash
@@ -971,7 +971,7 @@ echo "============================================"
 
 **对应的 Dockerfile：**
 
-以下是 Ubuntu 构建使用的 `Dockerfile-build-ubuntu`：
+以下是 Ubuntu 构建使用的 Dockerfile-build-ubuntu：
 
 ```dockerfile
 FROM ubuntu:22.04

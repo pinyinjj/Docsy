@@ -32,7 +32,7 @@ ros2 run demo_nodes_cpp talker
 ros2 run demo_nodes_cpp listener
 ```
 
-执行 `ros2 service list`，返回：
+执行 ros2 service list，返回：
 
 ```bash
 $ ros2 service list
@@ -452,7 +452,7 @@ Set parameter start_type_description_service failed: parameter 'start_type_descr
 Set parameter use_sim_time successful
 ```
 
-可以看到，所有的参数都被尝试设置了，仅 `use_sim_time` 这个非 read-only 的参数覆写成功了。只读参数只能在启动时修改，而不能在启动后修改，这就是为什么 "qos_overrides" 参数会出现一些警告。
+可以看到，所有的参数都被尝试设置了，仅 use_sim_time 这个非 read-only 的参数覆写成功了。只读参数只能在启动时修改，而不能在启动后修改，这就是为什么 "qos_overrides" 参数会出现一些警告。
 
 ### 2.6 node 启动时加载参数
 
@@ -488,9 +488,9 @@ ros2 run turtlesim turtle_teleop_key
 
 启动控制 node 后，看到提示信息：`Use g|b|v|c|d|e|r|t keys to rotate to absolute orientations. 'f' to cancel a rotation.`
 
-其中 `g|b|v|c|d|e|r|t` 围绕键盘的 `f` 按键形成一个圆圈，按下对应方向的按键即命令乌龟转向对应的方向，比如按 `t`，是让乌龟朝向右上方。
+其中 g|b|v|c|d|e|r|t 围绕键盘的 f 按键形成一个圆圈，按下对应方向的按键即命令乌龟转向对应的方向，比如按 t，是让乌龟朝向右上方。
 
-按下 `t` 后，node 窗口会打印：
+按下 t 后，node 窗口会打印：
 
 ```text
 [INFO] [1762503823.706663289] [turtlesim]: Rotation goal completed successfully
@@ -528,7 +528,7 @@ ros2 action list
 /turtle1/rotate_absolute
 ```
 
-和其他的 list 命令一样，可以通过 `-t` 来查看 action 的类型：
+和其他的 list 命令一样，可以通过 -t 来查看 action 的类型：
 
 ```bash
 ros2 action list -t
@@ -607,7 +607,7 @@ float32 delta
 float32 remaining
 ```
 
-第一部分（第一个 `---` 上方）是 goal 的结构，第二部分（第一个 `---` 和第二个 `---` 之间）是 result 的结构，最后一部分（第二个 `---` 下方）是 feedback 的结构，如[上图](#31-使用-action)所示。
+第一部分（第一个 --- 上方）是 goal 的结构，第二部分（第一个 --- 和第二个 --- 之间）是 result 的结构，最后一部分（第二个 --- 下方）是 feedback 的结构，如[上图](#31-使用-action)所示。
 
 ### 3.6 ROS 2 action 发送 goal
 

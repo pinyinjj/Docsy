@@ -54,7 +54,7 @@ graph TB
 
 **Windows: AirSim (PX4 桥接)**
 - **地址**: `0.0.0.0:4560` (TCP)
-- **说明**: PX4 SITL 运行在 WSL2 中，通过 PX4 桥接接口与 Windows 侧 AirSim 交互，`0.0.0.0` 监听的IP实际为宿主机在 WSL2 网络中的可访问地址（通常是 192.168.x.x 或 `/etc/resolv.conf` 里的网关地址，在`settings.json`中也要同步修改地址
+- **说明**: PX4 SITL 运行在 WSL2 中，通过 PX4 桥接接口与 Windows 侧 AirSim 交互，`0.0.0.0` 监听的IP实际为宿主机在 WSL2 网络中的可访问地址（通常是 192.168.x.x 或 /etc/resolv.conf 里的网关地址，在settings.json中也要同步修改地址
 - **方向**: PX4 SITL ↔ AirSim
 
 ### 1.2 AirSim Settings.json 配置示例
@@ -249,7 +249,7 @@ wf.msc
 3. **协议和端口**：
    - 选择"TCP"
    - 选择"特定本地端口"
-   - 输入端口：`14540,14550,14560,41451,4560`
+   - 输入端口：14540,14550,14560,41451,4560
 4. **操作**：选择"允许连接"
 5. **配置文件**：勾选"域"、"专用"、"公用"
 6. **名称**：输入"AirSim PX4 SITL 端口"
@@ -272,9 +272,9 @@ netstat -an | findstr :4560
 ```
 
 ### 4.3 常见问题解决
-- **端口被占用**：使用 `netstat -ano | findstr :端口号` 查看占用进程
+- **端口被占用**：使用 netstat -ano | findstr :端口号 查看占用进程
 - **防火墙阻止**：检查Windows Defender防火墙规则是否正确配置
-- **WSL2网络问题**：重启WSL2服务 `wsl --shutdown`
+- **WSL2网络问题**：重启WSL2服务 wsl --shutdown
 
 ---
 

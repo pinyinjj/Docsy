@@ -94,7 +94,7 @@ fuck-u-code analyze --markdown > report.md
 
 ## 代码质量分析脚本
 
-基于 `fuck-u-code` 工具，我编写了一个简单的代码质量分析脚本，用于自动生成 Markdown 格式的代码质量报告。
+基于 fuck-u-code 工具，我编写了一个简单的代码质量分析脚本，用于自动生成 Markdown 格式的代码质量报告。
 
 ### 脚本内容
 
@@ -125,14 +125,14 @@ chmod +x analyze_code_quality.sh
 
 ### 脚本参数说明
 
-- `--markdown`: 输出 Markdown 格式报告
+- --markdown: 输出 Markdown 格式报告
 - `--lang zh-CN`: 使用中文语言
-- `--skipindex`: 跳过 index.js/ts 文件
+- --skipindex: 跳过 index.js/ts 文件
 - `--exclude "**/tests/**"`: 排除测试目录
 
 ### 输出文件
 
-- `code_quality_report.md` - 代码质量分析报告
+- code_quality_report.md - 代码质量分析报告
 
 ### Markdown 输出
 
@@ -145,14 +145,14 @@ fuck-u-code analyze --markdown --top 10 --lang en-US > report.md
 
 ### 默认排除路径
 
-- **前端**: `node_modules`，`dist`，`build`，`*.min.js` 等
-- **后端**: `vendor`，`bin`，`target`，`logs`，`migrations` 等
+- **前端**: node_modules，dist，build，`*.min.js` 等
+- **后端**: vendor，bin，target，logs，migrations 等
 
 ## 疑难解答
 
 ### 常见问题
 
-1. **`command not found` 错误**
+1. **command not found 错误**
 ```bash
 # 把 Go bin 路径加到 PATH
 export PATH="$PATH:$(go env GOPATH)/bin"
@@ -171,10 +171,10 @@ go install github.com/Done-0/fuck-u-code/cmd/fuck-u-code@latest
 ```
 
 4. **不在项目根目录**
-- 确保在包含 `requirements.txt` 和 `app/` 目录的根目录运行
+- 确保在包含 `requirements.txt` 和 app/ 目录的根目录运行
 
 5. **分析失败**
-- 检查 `logs/analysis_error.log` 文件
+- 检查 logs/analysis_error.log 文件
 - 确保项目代码没有语法错误
 
 ## 报告解读

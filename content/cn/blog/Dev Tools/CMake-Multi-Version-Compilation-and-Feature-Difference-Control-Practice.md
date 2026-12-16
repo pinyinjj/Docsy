@@ -25,7 +25,7 @@ graph LR;
 
 ### 1.1 编译脚本注入宏定义
 
-编译入口位于 `build_docker.sh`，脚本通过接收环境变量或交互式输入，向 `qmake` 传递不同的预编译宏（`DEFINES`）。核心分支逻辑如下：
+编译入口位于 `build_docker.sh`，脚本通过接收环境变量或交互式输入，向 `qmake` 传递不同的预编译宏（DEFINES）。核心分支逻辑如下：
 
 ```bash
 if [ "$COMPILE_MODE" == "indoor" ]; then
@@ -41,7 +41,7 @@ fi
 
 ### 1.2 C++ 桥接读取宏定义
 
-C++ 层创建一个全局单例 `GlobalBridge`，通过预编译指令 `#if defined()` 读取编译器传来的宏，并以 `Q_PROPERTY` 暴露给前端。关键实现如下：
+C++ 层创建一个全局单例 GlobalBridge，通过预编译指令 `#if defined()` 读取编译器传来的宏，并以 `Q_PROPERTY` 暴露给前端。关键实现如下：
 
 ```cpp
 // GlobalBridge.h
@@ -79,7 +79,7 @@ visible: GlobalBridge.compileMode !== "indoor"
 
 ### 2.1 动态修改应用名称
 
-执行编译前，脚本使用 `sed` 动态修改 Android 的配置文件，确保安装到手机上的应用名称与当前版本一致。替换命令如下：
+执行编译前，脚本使用 sed 动态修改 Android 的配置文件，确保安装到手机上的应用名称与当前版本一致。替换命令如下：
 
 ```bash
 # 将 android:label="xxx" 替换为当前模式的中文名称
@@ -107,9 +107,9 @@ cp "${APK_PATH}" "${OUTPUT_DIR}/${MODE_CN}_${TIMESTAMP}.apk"
 
 ### 3.1 缓存残留的成因
 
-现代编译系统（如 Make, Ccache）依赖文件时间戳来加速编译，通过对比源文件与目标产物（`.o` 文件）的时间戳，判断某个文件是否需要重新编译。这一机制在源码变更时高效，但在仅切换命令行参数时会出现盲区。
+现代编译系统（如 Make, Ccache）依赖文件时间戳来加速编译，通过对比源文件与目标产物（.o 文件）的时间戳，判断某个文件是否需要重新编译。这一机制在源码变更时高效，但在仅切换命令行参数时会出现盲区。
 
-当开发者在 `build_docker.sh` 中从 `indoor` 切换到 `general` 时，传给 `qmake` 的命令行参数虽然发生变化，但 `GlobalBridge.cpp` 与 `GlobalBridge.h` 的源码并未被修改，其时间戳保持不变。因此 `make` 判定该文件无需重新编译，直接链接了上一次生成的 `.o` 缓存文件。最终产物仍运行在旧版本的逻辑中，形成难以察觉的版本残留问题。
+当开发者在 build_docker.sh 中从 `indoor` 切换到 general 时，传给 qmake 的命令行参数虽然发生变化，但 `GlobalBridge.cpp` 与 `GlobalBridge.h` 的源码并未被修改，其时间戳保持不变。因此 `make` 判定该文件无需重新编译，直接链接了上一次生成的 `.o` 缓存文件。最终产物仍运行在旧版本的逻辑中，形成难以察觉的版本残留问题。
 
 ### 3.2 全量清理方式
 
@@ -121,7 +121,7 @@ cp "${APK_PATH}" "${OUTPUT_DIR}/${MODE_CN}_${TIMESTAMP}.apk"
 
 ### 3.3 时间戳更新方式
 
-判断编译模式的代码集中于 `GlobalBridge.h`，因此开发者只需在执行 `make` 之前，用 `touch` 命令更新该文件的时间戳，即可实现精准的局部重编译：
+判断编译模式的代码集中于 GlobalBridge.h，因此开发者只需在执行 make 之前，用 touch 命令更新该文件的时间戳，即可实现精准的局部重编译：
 
 ```bash
 # 在 qmake 之后，make 之前执行
@@ -130,11 +130,11 @@ touch /project/source/src/GlobalBridge.h && make -j$(nproc)
 
 该方式的工作原理如下：
 
-1. `touch` 将 `GlobalBridge.h` 的最后修改时间更新为当前时刻。
-2. `make` 扫描依赖树时，发现 `GlobalBridge.h` 的时间戳比对应的 `GlobalBridge.o` 缓存更新。
+1. touch 将 GlobalBridge.h 的最后修改时间更新为当前时刻。
+2. make 扫描依赖树时，发现 GlobalBridge.h 的时间戳比对应的 `GlobalBridge.o` 缓存更新。
 3. 编译器丢弃该文件的缓存并重新编译。
 4. 重新编译过程读取到最新的 `DEFINES` 宏，仅耗时约 1 至 2 秒即可完成版本切换。
 
 相比全量清理，时间戳更新方式仅重编译受影响的单个文件，在保证版本正确的同时将编译开销控制在最低。
 
-综上，通过在脚本层注入宏定义、在 C++ 层桥接读取、在 QML 层动态渲染这条数据链路，配合产物隔离与 `touch` 缓存更新技巧，开发者可在单一代码库中高效维护并发布多个功能差异化的版本。
+综上，通过在脚本层注入宏定义、在 C++ 层桥接读取、在 QML 层动态渲染这条数据链路，配合产物隔离与 touch 缓存更新技巧，开发者可在单一代码库中高效维护并发布多个功能差异化的版本。

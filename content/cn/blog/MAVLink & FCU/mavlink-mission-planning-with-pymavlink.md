@@ -32,7 +32,7 @@ weight: 10
 ### 2.3 端口兼容性
 - **一端口一应用**: 一个UDP端口通常只能被一个应用独占接收使用
 - **多应用并行**: 为每个应用分配不同端口，例如14540、14550，或自定义UDP/TCP端口
-- **示例建议**: 将`QGroundControl`使用一个端口，`MAVSDK-Python`与`pymavlink`分别使用其他端口
+- **示例建议**: 将QGroundControl使用一个端口，MAVSDK-Python与pymavlink分别使用其他端口
 
 #### 连接配置
 ```python
@@ -60,8 +60,8 @@ PX4飞控
 1. 发送`MISSION_COUNT`消息告知航点数量
 2. 等待飞控发送`MISSION_REQUEST_INT`或`MISSION_REQUEST`请求
 3. 根据请求类型发送对应的航点消息：
-   - `MISSION_REQUEST_INT` → `MISSION_ITEM_INT`
-   - `MISSION_REQUEST` → `MISSION_ITEM`
+   - MISSION_REQUEST_INT → MISSION_ITEM_INT
+   - MISSION_REQUEST → `MISSION_ITEM`
 4. 等待`MISSION_ACK`确认消息
 
 ### 3.2 多航点批量上传
@@ -71,17 +71,17 @@ PX4飞控
 - **性能**: 减少网络往返次数
 
 ### 3.3 消息类型
-- `MISSION_COUNT`: 任务数量
-- `MISSION_REQUEST_INT`: 航点请求（INT格式）
-- `MISSION_REQUEST`: 航点请求（普通格式）
-- `MISSION_ITEM_INT`: 航点数据（INT格式）
-- `MISSION_ITEM`: 航点数据（普通格式）
-- `MISSION_ACK`: 任务确认
+- MISSION_COUNT: 任务数量
+- MISSION_REQUEST_INT: 航点请求（INT格式）
+- MISSION_REQUEST: 航点请求（普通格式）
+- MISSION_ITEM_INT: 航点数据（INT格式）
+- MISSION_ITEM: 航点数据（普通格式）
+- MISSION_ACK: 任务确认
 - `MISSION_CURRENT`: 当前航点
 
 ### 3.4 关键特性
-- **异步操作**: 支持异步连接和任务发送，所有方法需要使用`await`关键字
-- **双格式支持**: 自动处理`MISSION_REQUEST`和`MISSION_REQUEST_INT`消息
+- **异步操作**: 支持异步连接和任务发送，所有方法需要使用await关键字
+- **双格式支持**: 自动处理MISSION_REQUEST和MISSION_REQUEST_INT消息
 - **系统ID处理**: 自动检测和设置系统ID和组件ID
 - **错误处理**: 完善的超时和重试机制
 - **QGC兼容**: 与QGroundControl完全兼容，使用相同的MAVLink消息格式
@@ -89,7 +89,7 @@ PX4飞控
 
 ### 3.5 使用注意事项
 - 确保无人机已连接并GPS定位正常
-- 检查MAVLink连接参数，默认使用`udp:127.0.0.1:14540`，可根据需要修改
+- 检查MAVLink连接参数，默认使用udp:127.0.0.1:14540，可根据需要修改
 - 必须先调用`await connect()`方法建立连接
 - 航点坐标必须在有效范围内，高度设置要合理（避免碰撞）
 - 接受半径要适中（避免过严导致盘旋）

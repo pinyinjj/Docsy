@@ -839,7 +839,7 @@ function sendVoiceCommandFromMemory(audioData) {
 - **内存占用**：单次录音的内存占用可控，不会导致内存溢出
 - **CPU占用**：50 ms读取间隔保证了流畅的录音体验，不会造成明显的CPU负担
 
-如需修改音频参数，可在 `AudioRecorderController` 构造函数中调整：
+如需修改音频参数，可在 AudioRecorderController 构造函数中调整：
 
 ```cpp
 AudioRecorderController::AudioRecorderController(QObject *parent)
@@ -862,7 +862,7 @@ AudioRecorderController::AudioRecorderController(QObject *parent)
 
 ##### 什么是 multipart/form-data
 
-`multipart/form-data` 是 HTTP 协议中定义的一种内容编码类型（Content-Type），用于在单个 HTTP 请求中传输**多个不同类型的数据块**。
+multipart/form-data 是 HTTP 协议中定义的一种内容编码类型（Content-Type），用于在单个 HTTP 请求中传输**多个不同类型的数据块**。
 
 **核心特点**：
 - **多部分传输**：可在一个请求中同时发送文本字段和二进制文件
@@ -879,7 +879,7 @@ AudioRecorderController::AudioRecorderController(QObject *parent)
 - 会对二进制数据进行 URL 编码，导致文件体积膨胀 33%
 - 无法高效传输大文件
 
-而 `multipart/form-data` 专为文件上传设计：
+而 multipart/form-data 专为文件上传设计：
 - 原样传输二进制数据，无额外开销
 - 可同时上传多个文件
 - 支持混合文本字段和文件
@@ -1009,7 +1009,7 @@ xhr.send(buffer)
   - 语音转命令接口：`POST /api/v1/voice/command`
   - 语音转文字接口（测试语音）：`POST /api/v1/voice/transcribe`
 - **与 QGC 对接方式**：
-  - QGC 前端通过 `multipart/form-data` 上传字段名为 `audio` 的音频文件。
+  - QGC 前端通过 multipart/form-data 上传字段名为 `audio` 的音频文件。
   - 后端返回 JSON 结构，主体字段为 `result` 或 `text` 等，用于承载执行结果或转写文字。
 
 ### 4.2 后端分层结构
@@ -1036,7 +1036,7 @@ xhr.send(buffer)
 语音转命令接口的逻辑可以概括为以下步骤：
 
 1. **接收上传音频**
-   - 使用一个通用的文件上传参数（例如 `audio_file`），通过 `multipart/form-data` 方式接收。
+   - 使用一个通用的文件上传参数（例如 audio_file），通过 multipart/form-data 方式接收。
    - 若文件名缺失或内容为空，抛出如 `EmptyAudioError` 之类的业务异常。
 
 2. **文件格式与内容校验**
@@ -1051,10 +1051,10 @@ xhr.send(buffer)
      - 后续请求复用同一个模型实例，避免重复加载导致的性能问题。
    - 调用模型的 `transcribe(temp_audio)` 方法获得 `transcribed_text`。
    - 无论成功与否，都在合适时机删除临时音频文件或释放缓冲区，避免磁盘/内存泄漏。
-   - 若 `transcribed_text` 为空，抛出如 `AudioTranscribeError` 的语义化异常。
+   - 若 transcribed_text 为空，抛出如 `AudioTranscribeError` 的语义化异常。
 
 4. **调用智能体进行命令解释与执行**
-   - 通过依赖注入或全局管理函数获取当前的“无人机智能体”实例（例如 `get_drone_agent()`）。
+   - 通过依赖注入或全局管理函数获取当前的“无人机智能体”实例（例如 get_drone_agent()）。
    - 若智能体尚未正确初始化（例如机队管理器不可用等），直接返回指引用户检查环境的配置提示，而不是继续执行。
    - 调用智能体的异步方法，例如：
      - `agent.process(transcribed_text, task_type="control")`
@@ -1069,8 +1069,8 @@ xhr.send(buffer)
    - 将智能体返回的字符串包装到统一的响应模型中，例如：
      - `{ "result": "<带或不带 ANSI 颜色的执行结果文本>" }`
    - 发生异常时，将内部异常转换为结构化 JSON 错误响应，包含至少：
-     - 机器可读的错误类型（如 `"error_type": "empty_audio"`）
-     - 面向用户的错误提示（如 `"message": "音频文件为空，请重新录制后再试"`）
+     - 机器可读的错误类型（如 "error_type": "empty_audio"）
+     - 面向用户的错误提示（如 "message": "音频文件为空，请重新录制后再试"）
 
 ### 4.4 语音转文字接口（测试接口）
 
@@ -1081,21 +1081,21 @@ xhr.send(buffer)
 
 该接口的典型行为：
 
-1. 与 `/voice/command` 相同方式接收 `multipart/form-data` 的音频文件。
+1. 与 /voice/command 相同方式接收 multipart/form-data 的音频文件。
 2. 复用相同的语音识别模型，将音频转写为文本。
 3. 返回结构化响应，例如：
-   - `text`: 转写得到的文本内容。
-   - `language`: 语言标识（如 `"zh"`）。
-   - `duration`: 音频时长的字符串表示。
+   - text: 转写得到的文本内容。
+   - `language`: 语言标识（如 "zh"）。
+   - duration: 音频时长的字符串表示。
    - `processing_time`: 服务端处理耗时的字符串表示。
 
 ### 4.5 端到端时序总结（后端视角）
 
 结合前端章节中的整体时序图，从后端视角可以将关键步骤概括为：
 
-1. **接收请求**：收到 `POST /api/v1/voice/command` 请求，Content-Type 为 `multipart/form-data`，字段名为 `audio`。
+1. **接收请求**：收到 POST /api/v1/voice/command 请求，Content-Type 为 multipart/form-data，字段名为 audio。
 2. **基础校验**：检查文件名、扩展名、内容长度，过滤掉明显无效请求。
-3. **语音转写**：将音频内容交给本地语音识别模型，得到自然语言 `transcribed_text`。
+3. **语音转写**：将音频内容交给本地语音识别模型，得到自然语言 transcribed_text。
 4. **智能体处理**：调用无人机智能体的 `process()` 方法，由 LLM 生成受约束的控制代码并执行，严格遵守“只操作已连接无人机、不自行连接”的规则。
 5. **结果封装**：将执行结果封装成统一 JSON 响应返回前端，可包含 ANSI 颜色信息以便前端渲染。
 6. **资源清理**：确保临时音频文件和中间缓冲在成功或异常场景下均被正确清理，避免长期资源泄漏。

@@ -19,7 +19,7 @@ weight: 10
 - 环境差异：Termux 基于 Android/Linux 用户空间，和标准 Linux 发行版存在差异，某些系统调用/路径不可用。
 - Python 包兼容性：依赖原生扩展（C/C++/Fortran）的包在 Termux 上可能无法编译或运行（如依赖特定 glibc/系统接口）。
   - 优先选择纯 Python 包或提供 aarch64 预编译 wheels 的发行版。
-  - 必要时安装 `clang`,`rust`,`make`,`pkg-config` 再尝试编译，但仍可能失败。
+  - 必要时安装 clang,rust,make,pkg-config 再尝试编译，但仍可能失败。
 - 官方不保证兼容：部分上游项目明确不支持 Termux/Android 平台，出现问题时官方可能不修复。
 - 版本固定：建议在 `requirements.txt` 固定依赖版本，避免因上游升级导致不可预期的构建/运行失败。
 
@@ -146,17 +146,17 @@ Termius 是一款跨平台的 SSH 客户端，适合管理 Termux 主机：
 示例配置：
 
 1) 新建 Host：
-   - Address: `localhost`（或手机局域网 IP）
-   - Port: `8022`（对应 `adb forward tcp:8022 tcp:22`）
-   - Username: `u0_a...`（Termux 默认交互用户，或留空用密码登录）
-   - Password: 设置为你在 Termux 中的密码（如 `termux123`，建议修改）
+   - Address: localhost（或手机局域网 IP）
+   - Port: 8022（对应 adb forward tcp:8022 tcp:22）
+   - Username: u0_a...（Termux 默认交互用户，或留空用密码登录）
+   - Password: 设置为你在 Termux 中的密码（如 termux123，建议修改）
 
 2) 新建 Snippet（命令片段）：
    - 查看服务日志：`tail -f ~/path-to-project/log.log`
    - 重启服务：`pkill -f "python start_backend.py" && nohup python ~/path-to-project/start_backend.py > ~/path-to-project/log.log 2>&1 &`
 
 3) 使用 SFTP：
-   - 直接进入 `~/path-to-project/`，上传/下载 `requirements.txt`，`log.log` 等文件。
+   - 直接进入 `~/path-to-project/`，上传/下载 requirements.txt，`log.log` 等文件。
    - 可视化查看目录结构，便于排查路径与权限问题。
 
 ---
