@@ -1,0 +1,175 @@
+<svg viewBox="0 0 880 820" width="880" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="header-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#a855f7"/>
+    </marker>
+    <marker id="arrow-slate" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-rose" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#e11d48"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+
+  <!-- Full canvas background -->
+  <rect x="0" y="0" width="880" height="820" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="440" y="34" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="middle">Agent 接入架构三条工程收敛主线</text>
+  <text x="440" y="55" font-size="11.5" fill="#64748b" text-anchor="middle">分别对应协议鉴权、服务端治理与运行时分工三个并行演进维度</text>
+  <rect x="25" y="68" width="830" height="2" rx="1" fill="url(#header-grad)"/>
+
+  <!-- ==================== BAND 1: 协议与鉴权 (y=84..302, h=218) ==================== -->
+  <rect x="25" y="84" width="830" height="218" rx="10" fill="#ffffff" filter="url(#card-shadow)"/>
+  <rect x="25" y="84" width="830" height="38" rx="10" fill="#faf5ff"/>
+  <rect x="25" y="102" width="830" height="20" fill="#faf5ff"/>
+  <line x1="25" y1="122" x2="855" y2="122" stroke="#e9d5ff" stroke-width="1"/>
+
+  <rect x="41" y="93" width="76" height="20" rx="10" fill="#f3e8ff"/>
+  <text x="79" y="107" font-size="11" font-weight="bold" fill="#6b21a8" text-anchor="middle">协议与鉴权</text>
+  <text x="127" y="108" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="start">托管形态向 Streamable HTTP 与统一身份治理收敛</text>
+
+  <!-- Connectors Layer -->
+  <path d="M246,212 L286,212" stroke="#a855f7" stroke-width="1.8" marker-end="url(#arrow-purple)" fill="none"/>
+  <text x="269" y="201" font-size="11.5" font-weight="bold" fill="#7e22ce" text-anchor="middle">取代</text>
+  <path d="M592,212 C610,212 610,182 624,182" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrow-purple)" fill="none"/>
+  <path d="M592,212 C610,212 610,252 624,252" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow-slate)" fill="none"/>
+
+  <!-- Left Box: 早期本地模式 -->
+  <rect x="45" y="140" width="196" height="144" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="143" y="164" font-size="12.5" font-weight="bold" fill="#9f1239" text-anchor="middle">早期本地模式</text>
+  <rect x="59" y="177" width="168" height="30" rx="5" fill="#ffffff" stroke="#fecdd3" stroke-width="1"/>
+  <text x="143" y="196" font-size="11.5" fill="#881337" text-anchor="middle">本地 stdio 启动子进程</text>
+  <rect x="59" y="215" width="168" height="30" rx="5" fill="#ffffff" stroke="#fecdd3" stroke-width="1"/>
+  <text x="143" y="234" font-size="11.5" fill="#881337" text-anchor="middle">配置文件明文存放 PAT</text>
+  <text x="143" y="269" font-size="11" fill="#be123c" text-anchor="middle">逐步被官方托管端点取代</text>
+
+  <!-- Center Box: 官方托管远程端点 -->
+  <rect x="297" y="138" width="290" height="148" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="442" y="162" font-size="13" font-weight="bold" fill="#581c87" text-anchor="middle">官方托管远程端点</text>
+  <rect x="313" y="173" width="258" height="28" rx="5" fill="#f3e8ff" stroke="#c084fc" stroke-width="1"/>
+  <text x="442" y="191" font-size="12" font-weight="bold" fill="#6b21a8" text-anchor="middle">Streamable HTTP 统一入口</text>
+  <rect x="313" y="208" width="258" height="28" rx="5" fill="#ffffff" stroke="#d8b4fe" stroke-width="1"/>
+  <text x="442" y="226" font-size="11.5" fill="#334155" text-anchor="middle">OAuth 2.0 / 2.1 + IAM / 细粒度 Scope</text>
+  <text x="442" y="256" font-size="11" fill="#475569" text-anchor="middle">Google Cloud (BigQuery · Maps · GKE)</text>
+  <text x="442" y="274" font-size="11" fill="#475569" text-anchor="middle">GitHub · Notion · Supabase</text>
+
+  <!-- Right Compatibility Stack: Google Workspace -->
+  <text x="735" y="143" font-size="11" font-weight="bold" fill="#64748b" text-anchor="middle">Google Workspace 兼容兜底</text>
+  <rect x="635" y="152" width="200" height="60" rx="7" fill="#ffffff" stroke="#c084fc" stroke-width="1.2"/>
+  <text x="735" y="176" font-size="13" font-weight="bold" fill="#581c87" text-anchor="middle">/mcp/v1</text>
+  <text x="735" y="198" font-size="11.5" fill="#475569" text-anchor="middle">带人工表单确认的交互端点</text>
+
+  <rect x="635" y="222" width="200" height="60" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="735" y="246" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">/mcp/v1self</text>
+  <text x="735" y="268" font-size="11.5" fill="#64748b" text-anchor="middle">面向无交互客户端的降级端点</text>
+
+  <rect x="25" y="84" width="830" height="218" rx="10" fill="none" stroke="#d8b4fe" stroke-width="1.2"/>
+
+  <!-- ==================== BAND 2: 服务端治理 (y=324..542, h=218) ==================== -->
+  <rect x="25" y="324" width="830" height="218" rx="10" fill="#ffffff" filter="url(#card-shadow)"/>
+  <rect x="25" y="324" width="830" height="38" rx="10" fill="#fffbeb"/>
+  <rect x="25" y="342" width="830" height="20" fill="#fffbeb"/>
+  <line x1="25" y1="362" x2="855" y2="362" stroke="#fde68a" stroke-width="1"/>
+
+  <rect x="41" y="333" width="76" height="20" rx="10" fill="#fef3c7"/>
+  <text x="79" y="347" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">服务端治理</text>
+  <text x="127" y="348" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="start">载荷压缩与写操作风控前置到服务端</text>
+
+  <!-- Connectors Layer -->
+  <path d="M168,442 C184,442 184,435 200,435" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#arrow-orange)" fill="none"/>
+  <path d="M168,464 C184,464 184,491 200,491" stroke="#e11d48" stroke-width="1.6" marker-end="url(#arrow-rose)" fill="none"/>
+  <path d="M682,435 C696,435 696,442 710,442" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#arrow-orange)" fill="none"/>
+  <path d="M682,491 C696,491 696,464 710,464" stroke="#e11d48" stroke-width="1.6" marker-end="url(#arrow-rose)" fill="none"/>
+
+  <!-- Left Box: AI 客户端 -->
+  <rect x="45" y="410" width="118" height="84" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="104" y="446" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">AI 客户端</text>
+  <text x="104" y="468" font-size="11.5" fill="#64748b" text-anchor="middle">发起读 / 写调用</text>
+
+  <!-- Center Container: 远程 MCP 服务端前置治理层 -->
+  <rect x="211" y="378" width="466" height="148" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="444" y="399" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">远程 MCP 服务端前置治理层（非后端接口简单透传）</text>
+
+  <!-- Lane 1: 载荷压缩 -->
+  <rect x="227" y="411" width="434" height="48" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.1"/>
+  <rect x="237" y="423" width="84" height="24" rx="5" fill="#fef3c7"/>
+  <text x="279" y="439" font-size="11.5" font-weight="bold" fill="#b45309" text-anchor="middle">读 · 载荷压缩</text>
+  <text x="332" y="439" font-size="11.5" fill="#1e293b" text-anchor="start">控制上下文返回体积</text>
+  <rect x="456" y="421" width="195" height="28" rx="5" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <text x="553.5" y="439" font-size="11" fill="#92400e" text-anchor="middle">Notion：长文档 → 精简 Markdown</text>
+
+  <!-- Lane 2: 写操作风控 -->
+  <rect x="227" y="467" width="434" height="48" rx="6" fill="#ffffff" stroke="#fda4af" stroke-width="1.1"/>
+  <rect x="237" y="479" width="84" height="24" rx="5" fill="#ffe4e6"/>
+  <text x="279" y="495" font-size="11.5" font-weight="bold" fill="#be123c" text-anchor="middle">写 · 风控拦截</text>
+  <text x="332" y="495" font-size="11.5" fill="#1e293b" text-anchor="start">高权限写操作前置收口</text>
+  <rect x="456" y="477" width="195" height="28" rx="5" fill="#fff1f2" stroke="#fecdd3" stroke-width="1"/>
+  <text x="553.5" y="495" font-size="11" fill="#9f1239" text-anchor="middle">Stripe：计费 / 退款 → HITL 确认</text>
+
+  <!-- Right Box: 后端接口与库 -->
+  <rect x="721" y="410" width="114" height="84" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="778" y="446" font-size="12.5" font-weight="bold" fill="#1e293b" text-anchor="middle">后端接口与库</text>
+  <text x="778" y="468" font-size="11.5" fill="#64748b" text-anchor="middle">安全合规执行</text>
+
+  <rect x="25" y="324" width="830" height="218" rx="10" fill="none" stroke="#fcd34d" stroke-width="1.2"/>
+
+  <!-- ==================== BAND 3: 运行时分工 (y=564..796, h=232) ==================== -->
+  <rect x="25" y="564" width="830" height="232" rx="10" fill="#ffffff" filter="url(#card-shadow)"/>
+  <rect x="25" y="564" width="830" height="38" rx="10" fill="#eff6ff"/>
+  <rect x="25" y="582" width="830" height="20" fill="#eff6ff"/>
+  <line x1="25" y1="602" x2="855" y2="602" stroke="#bfdbfe" stroke-width="1"/>
+
+  <rect x="41" y="573" width="76" height="20" rx="10" fill="#dbeafe"/>
+  <text x="79" y="587" font-size="11" font-weight="bold" fill="#1e40af" text-anchor="middle">运行时分工</text>
+  <text x="127" y="588" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="start">跨端零配置主攻 Remote MCP，本地研发回流 CLI + Skill</text>
+  <text x="835" y="587" font-size="11.5" fill="#64748b" text-anchor="end">非替代关系 · 按运行时边界并行共存</text>
+
+  <!-- Left Scenario Card: 云端与非技术用户 -->
+  <rect x="45" y="618" width="368" height="160" rx="8" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.2"/>
+  <text x="229" y="643" font-size="12.5" font-weight="bold" fill="#0369a1" text-anchor="middle">云端与非技术用户场景（无本地 Shell）</text>
+  <rect x="67" y="655" width="324" height="36" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.3"/>
+  <text x="229" y="678" font-size="13" font-weight="bold" fill="#0c4a6e" text-anchor="middle">Remote MCP + 浏览器 OAuth 授权</text>
+  <path d="M229,696 L229,710" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arrow-blue)" fill="none"/>
+  <rect x="67" y="721" width="324" height="46" rx="6" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1"/>
+  <text x="229" y="740" font-size="11.5" fill="#0c4a6e" text-anchor="middle">消除本地环境配置与密钥分发门槛</text>
+  <text x="229" y="758" font-size="11" fill="#0369a1" text-anchor="middle">浏览器一键授权，云端跨平台零安装直连</text>
+
+  <!-- Center Parallel Divider -->
+  <line x1="440" y1="624" x2="440" y2="772" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <rect x="415" y="685" width="50" height="24" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="440" y="701" font-size="11.5" font-weight="bold" fill="#475569" text-anchor="middle">并行</text>
+
+  <!-- Right Scenario Card: 本地研发与运维 -->
+  <rect x="467" y="618" width="368" height="160" rx="8" fill="#f0fdf4" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="651" y="643" font-size="12.5" font-weight="bold" fill="#047857" text-anchor="middle">本地研发与运维场景（具备本地 Shell）</text>
+  <rect x="489" y="655" width="324" height="36" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
+  <text x="651" y="678" font-size="13" font-weight="bold" fill="#064e3b" text-anchor="middle">HTTP API + 轻量 CLI + SKILL.md</text>
+  <path d="M651,696 L651,710" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)" fill="none"/>
+  <rect x="489" y="721" width="324" height="46" rx="6" fill="#dcfce7" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="651" y="740" font-size="11.5" fill="#064e3b" text-anchor="middle">直接复用模型熟悉的 Unix 命令行与管道组合</text>
+  <text x="651" y="758" font-size="11" fill="#047857" text-anchor="middle">规避 stdio 进程断连、频繁重连鉴权与粗放权限</text>
+
+  <rect x="25" y="564" width="830" height="232" rx="10" fill="none" stroke="#93c5fd" stroke-width="1.2"/>
+</svg>

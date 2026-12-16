@@ -1,0 +1,125 @@
+<svg viewBox="0 0 880 400" width="880" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="header-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="50%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-slate" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#a855f7"/>
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+
+  <!-- Full canvas background -->
+  <rect x="0" y="0" width="880" height="400" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="440" y="34" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="middle">同源双入口：本地 AI 调试与对外 MCP 服务并行架构</text>
+  <text x="440" y="55" font-size="11.5" fill="#64748b" text-anchor="middle">一套后端代码库同时支撑研发本地 CLI 联调与外部 Remote MCP 能力开放</text>
+  <rect x="25" y="68" width="830" height="2" rx="1" fill="url(#header-grad)"/>
+
+  <!-- Column Subheaders -->
+  <text x="127" y="92" font-size="11" font-weight="bold" fill="#64748b" text-anchor="middle">调用方与使用场景</text>
+  <text x="345" y="92" font-size="11" font-weight="bold" fill="#64748b" text-anchor="middle">共享网关层</text>
+  <text x="549" y="92" font-size="11" font-weight="bold" fill="#64748b" text-anchor="middle">并行协议适配层</text>
+  <text x="773" y="92" font-size="11" font-weight="bold" fill="#64748b" text-anchor="middle">单一事实来源</text>
+
+  <!-- Layer 1: Connectors -->
+  <!-- Col 1 (right=229) -> Col 2 (left=265) -->
+  <path d="M234,143 C244,143 244,156 254,156" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)" fill="none"/>
+  <path d="M234,219 L254,219" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow-slate)" fill="none"/>
+  <path d="M234,320 L254,320" stroke="#a855f7" stroke-width="1.6" marker-end="url(#arrow-purple)" fill="none"/>
+
+  <!-- Col 2 (right=425) -> Col 3 (left=461) -->
+  <path d="M430,178 L450,178" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)" fill="none"/>
+  <path d="M430,320 L450,320" stroke="#a855f7" stroke-width="1.6" marker-end="url(#arrow-purple)" fill="none"/>
+
+  <!-- Col 3 (right=637) -> Col 4A (left=691) -->
+  <path d="M642,178 L680,178" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)" fill="none"/>
+  <path d="M642,320 C664,320 660,222 680,222" stroke="#a855f7" stroke-width="1.6" marker-end="url(#arrow-purple)" fill="none"/>
+
+  <!-- Col 4A (bottom=250) -> Col 4B (top=292) -->
+  <path d="M773,255 L773,281" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow-slate)" fill="none"/>
+
+  <!-- ==================== COLUMN 1: 调用方与使用场景 ==================== -->
+  <!-- Card 1A: 本地终端 Coding Agent -->
+  <rect x="25" y="110" width="204" height="66" rx="8" fill="#f0fdf4" stroke="#10b981" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <text x="127" y="135" font-size="12.5" font-weight="bold" fill="#065f46" text-anchor="middle">本地终端 Coding Agent</text>
+  <text x="127" y="158" font-size="11" fill="#047857" text-anchor="middle">CLI + SKILL.md 本地联调与脚本</text>
+
+  <!-- Card 1B: Web 前端 / 管理后台 -->
+  <rect x="25" y="192" width="204" height="54" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="127" y="215" font-size="12.5" font-weight="bold" fill="#1e293b" text-anchor="middle">Web 前端 / 管理后台</text>
+  <text x="127" y="234" font-size="11" fill="#64748b" text-anchor="middle">常规业务页面交互</text>
+
+  <!-- Card 1C: 云端 / 跨平台 Agent -->
+  <rect x="25" y="282" width="204" height="76" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <text x="127" y="308" font-size="12.5" font-weight="bold" fill="#581c87" text-anchor="middle">云端 / 跨平台 Agent</text>
+  <text x="127" y="328" font-size="11" fill="#6b21a8" text-anchor="middle">Web 对话端 · 第三方 AI 客户端</text>
+  <text x="127" y="346" font-size="10.5" fill="#7e22ce" text-anchor="middle">零安装 OAuth 授权直连</text>
+
+  <!-- ==================== COLUMN 2: 共享网关层 ==================== -->
+  <rect x="265" y="126" width="160" height="246" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="272" y="126.5" width="146" height="3" rx="1.5" fill="#3b82f6"/>
+  <text x="345" y="156" font-size="13" font-weight="bold" fill="#1e3a8a" text-anchor="middle">统一网关中间件</text>
+  <text x="345" y="175" font-size="11" fill="#2563eb" text-anchor="middle">前置鉴权与路径路由</text>
+
+  <rect x="278" y="192" width="134" height="34" rx="5" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="345" y="213" font-size="11" fill="#1e40af" text-anchor="middle">OAuth 2.1 / JWT 鉴权</text>
+
+  <rect x="278" y="234" width="134" height="34" rx="5" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="345" y="255" font-size="11" fill="#1e40af" text-anchor="middle">API Key / PAT 校验</text>
+
+  <rect x="278" y="276" width="134" height="34" rx="5" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="345" y="297" font-size="11" fill="#1e40af" text-anchor="middle">统一限流与审计日志</text>
+
+  <rect x="278" y="318" width="134" height="34" rx="5" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="345" y="339" font-size="11" fill="#1e40af" text-anchor="middle">按路径路由 /api 与 /mcp</text>
+
+  <!-- ==================== COLUMN 3: 并行协议适配层 ==================== -->
+  <!-- Card 3A: /api/v1/* -->
+  <rect x="461" y="126" width="176" height="104" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="468" y="126.5" width="162" height="3" rx="1.5" fill="#10b981"/>
+  <rect x="481" y="138" width="136" height="20" rx="10" fill="#dcfce7"/>
+  <text x="549" y="152" font-size="10.5" font-weight="bold" fill="#065f46" text-anchor="middle">开发调试 &amp; 常规接口</text>
+  <text x="549" y="178" font-size="13.5" font-weight="bold" fill="#064e3b" text-anchor="middle">/api/v1/*</text>
+  <text x="549" y="199" font-size="11" fill="#334155" text-anchor="middle">HTTP API 控制器</text>
+  <text x="549" y="217" font-size="11" fill="#64748b" text-anchor="middle">支持 --json 与字段裁剪</text>
+
+  <!-- Card 3B: /mcp -->
+  <rect x="461" y="268" width="176" height="104" rx="8" fill="#ffffff" stroke="#a855f7" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="468" y="268.5" width="162" height="3" rx="1.5" fill="#a855f7"/>
+  <rect x="481" y="280" width="136" height="20" rx="10" fill="#f3e8ff"/>
+  <text x="549" y="294" font-size="10.5" font-weight="bold" fill="#6b21a8" text-anchor="middle">顺带对外开放能力</text>
+  <text x="549" y="320" font-size="13.5" font-weight="bold" fill="#581c87" text-anchor="middle">/mcp</text>
+  <text x="549" y="341" font-size="11" fill="#334155" text-anchor="middle">Remote MCP BFF 适配层</text>
+  <text x="549" y="359" font-size="11" fill="#64748b" text-anchor="middle">意图聚合 · 载荷裁剪 · 风控</text>
+
+  <!-- ==================== COLUMN 4: 单一事实来源 ==================== -->
+  <!-- Card 4A: 内部 Service 层 -->
+  <rect x="691" y="126" width="164" height="124" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="698" y="126.5" width="150" height="3" rx="1.5" fill="#0284c7"/>
+  <text x="773" y="156" font-size="13" font-weight="bold" fill="#0c4a6e" text-anchor="middle">内部 Service 层</text>
+  <rect x="711" y="167" width="124" height="22" rx="11" fill="#e0f2fe"/>
+  <text x="773" y="182" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="middle">唯一业务逻辑实现</text>
+  <text x="773" y="212" font-size="11" fill="#334155" text-anchor="middle">本地调试验证过的能力</text>
+  <text x="773" y="231" font-size="11" fill="#334155" text-anchor="middle">直接复用为 MCP 工具</text>
+
+  <!-- Card 4B: 数据库与下游服务 -->
+  <rect x="691" y="292" width="164" height="80" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/>
+  <text x="773" y="325" font-size="12.5" font-weight="bold" fill="#1e293b" text-anchor="middle">数据库与下游服务</text>
+  <text x="773" y="349" font-size="11" fill="#64748b" text-anchor="middle">业务库 · 缓存 · 内部微服务</text>
+</svg>

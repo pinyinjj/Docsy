@@ -1,0 +1,129 @@
+<svg viewBox="0 0 760 368" width="760" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#a855f7"/>
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+
+  <!-- Full canvas background -->
+  <rect x="0" y="0" width="760" height="368" fill="#ffffff"/>
+
+  <!-- Title (content center: (25+735)/2 = 380) -->
+  <text x="380" y="32" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="middle">方案二：全托管无服务器容器部署架构 (Cloud Run / Fargate)</text>
+
+  <!-- Layer 1: Dashed grouping boxes -->
+  <!-- Group Gateway: x=205, y=55, w=150, h=266 (right=355, bottom=321) -->
+  <rect x="205" y="55" width="150" height="266" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6,4" stroke-width="1.2"/>
+  <text x="215" y="70" font-size="11" font-weight="bold" fill="#64748b">托管 API 网关</text>
+
+  <!-- Group Container: x=385, y=55, w=160, h=266 (right=545, bottom=321) -->
+  <rect x="385" y="55" width="160" height="266" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6,4" stroke-width="1.2"/>
+  <text x="395" y="70" font-size="11" font-weight="bold" fill="#64748b">弹性容器组 (0 到 N 缩容)</text>
+
+  <!-- Group Data: x=575, y=55, w=160, h=266 (right=735, bottom=321) -->
+  <rect x="575" y="55" width="160" height="266" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6,4" stroke-width="1.2"/>
+  <text x="585" y="70" font-size="11" font-weight="bold" fill="#64748b">托管数据与异步层</text>
+
+  <!-- Layer 2: Connectors -->
+  <!-- C1 (right=175, cy=115) -> G1 (left=220, cy=115) -->
+  <path d="M180,115 L209,115" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)" fill="none"/>
+  <!-- C2 (right=175, cy=279) -> G3 (left=220, cy=279) -->
+  <path d="M180,279 L209,279" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)" fill="none"/>
+  <!-- G1 (bottom=142, cx=280) -> G2 (top=170, cx=280) -->
+  <path d="M280,147 L280,159" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-orange)" fill="none"/>
+  <!-- G3 (top=252, cx=280) -> G2 (bottom=224, cx=280) -->
+  <path d="M280,247 L280,235" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-orange)" fill="none"/>
+  <!-- G1 (right=340, cy=115) -> S1 (left=400, cy=115) -->
+  <path d="M345,115 L389,115" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrow-purple)" fill="none"/>
+  <!-- G2 (right=340, cy=197) -> S2 (left=400, cy=197) -->
+  <path d="M345,197 L389,197" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-orange)" fill="none"/>
+  <!-- G3 (right=340, cy=279) -> S3 (left=400, cy=279) -->
+  <path d="M345,279 L389,279" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-orange)" fill="none"/>
+  <!-- S1 (bottom=142, cx=465) -> S2 (top=170, cx=465) -->
+  <path d="M465,147 L465,159" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrow-purple)" fill="none"/>
+  <!-- S3 (top=252, cx=465) -> S2 (bottom=224, cx=465) -->
+  <path d="M465,247 L465,235" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-orange)" fill="none"/>
+  <!-- S1 (right=530, cy=115) -> D1 (left=590, cy=115) -->
+  <path d="M535,115 L579,115" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow-green)" fill="none"/>
+  <!-- S2 (right=530, cy=197) -> D2 (left=590, cy=197) -->
+  <path d="M535,197 L579,197" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow-green)" fill="none"/>
+  <!-- S3 (right=530, cy=279) -> D3 (left=590, cy=279) -->
+  <path d="M535,279 L579,279" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow-green)" fill="none"/>
+  <!-- D2 (top=170, cx=655) -> D1 (bottom=142, cx=655) -->
+  <path d="M655,165 L655,153" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow-green)" fill="none"/>
+
+  <!-- Layer 3: Foreground boxes & text -->
+  <!-- Col 1: Clients -->
+  <rect x="25" y="88" width="150" height="54" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="100" y="110" font-size="12" font-weight="bold" fill="#1e40af" text-anchor="middle">云端 / 桌面 AI 客户端</text>
+  <text x="100" y="128" font-size="10" fill="#1e40af" text-anchor="middle">Streamable HTTP (/mcp)</text>
+
+  <rect x="25" y="252" width="150" height="54" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="100" y="274" font-size="12" font-weight="bold" fill="#1e40af" text-anchor="middle">Web 前端与 CLI 工具</text>
+  <text x="100" y="292" font-size="10" fill="#1e40af" text-anchor="middle">REST / HTTP (/api/v1/*)</text>
+
+  <!-- Col 2: Gateway -->
+  <rect x="220" y="88" width="120" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="280" y="110" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">负载均衡与 TLS</text>
+  <text x="280" y="128" font-size="10" fill="#b45309" text-anchor="middle">SSE 长连接流控</text>
+
+  <rect x="220" y="170" width="120" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="280" y="192" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">统一鉴权与权益</text>
+  <text x="280" y="210" font-size="10" fill="#b45309" text-anchor="middle">OAuth 2.1 / JWT / QPS</text>
+
+  <rect x="220" y="252" width="120" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="280" y="274" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">路由分发与审计</text>
+  <text x="280" y="292" font-size="10" fill="#b45309" text-anchor="middle">操作日志 / 告警埋点</text>
+
+  <!-- Col 3: Serverless Containers -->
+  <rect x="400" y="88" width="130" height="54" rx="6" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="465" y="110" font-size="12" font-weight="bold" fill="#6b21a8" text-anchor="middle">MCP BFF 适配层</text>
+  <text x="465" y="128" font-size="10" fill="#6b21a8" text-anchor="middle">意图聚合 / 字段裁剪</text>
+
+  <rect x="400" y="170" width="130" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="465" y="192" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">统一 Service 核心</text>
+  <text x="465" y="210" font-size="10" fill="#b45309" text-anchor="middle">FastAPI / Go / Rust</text>
+
+  <rect x="400" y="252" width="130" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="465" y="274" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">HTTP API 控制器</text>
+  <text x="465" y="292" font-size="10" fill="#b45309" text-anchor="middle">面向前端与 CLI JSON</text>
+
+  <!-- Col 4: Managed Data & Queue -->
+  <rect x="590" y="88" width="130" height="54" rx="6" fill="#d1fae5" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="655" y="110" font-size="12" font-weight="bold" fill="#166534" text-anchor="middle">托管 Redis 缓存</text>
+  <text x="655" y="128" font-size="10" fill="#166534" text-anchor="middle">限流计数 / 热点缓存</text>
+
+  <rect x="590" y="170" width="130" height="54" rx="6" fill="#d1fae5" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="655" y="192" font-size="12" font-weight="bold" fill="#166534" text-anchor="middle">托管关系数据库</text>
+  <text x="655" y="210" font-size="10" fill="#166534" text-anchor="middle">RDS / Cloud SQL</text>
+
+  <rect x="590" y="252" width="130" height="54" rx="6" fill="#d1fae5" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="655" y="274" font-size="12" font-weight="bold" fill="#166534" text-anchor="middle">异步任务队列</text>
+  <text x="655" y="292" font-size="10" fill="#166534" text-anchor="middle">高危写操作审批流</text>
+
+  <!-- Bottom Legend -->
+  <rect x="120" y="336" width="12" height="10" rx="2" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
+  <text x="138" y="345" font-size="10" fill="#64748b">接入入口</text>
+  <rect x="220" y="336" width="12" height="10" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="238" y="345" font-size="10" fill="#64748b">网关与业务逻辑</text>
+  <rect x="350" y="336" width="12" height="10" rx="2" fill="#f3e8ff" stroke="#a855f7" stroke-width="1"/>
+  <text x="368" y="345" font-size="10" fill="#64748b">MCP 协议适配</text>
+  <rect x="470" y="336" width="12" height="10" rx="2" fill="#d1fae5" stroke="#22c55e" stroke-width="1"/>
+  <text x="488" y="345" font-size="10" fill="#64748b">托管存储与异步队列</text>
+</svg>
