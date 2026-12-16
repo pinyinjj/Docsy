@@ -1,0 +1,107 @@
+<svg viewBox="0 0 760 376" width="760" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#a855f7"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+
+  <!-- Full canvas background -->
+  <rect x="0" y="0" width="760" height="376" fill="#ffffff"/>
+
+  <!-- Title (content center: (25+735)/2 = 380) -->
+  <text x="380" y="32" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="middle">方案四：混合云控制面与隔离沙箱部署架构 (VPC / Sandbox)</text>
+
+  <!-- Layer 1: Dashed grouping boxes -->
+  <!-- Group Control Plane: x=190, y=55, w=235, h=270 (right=425, bottom=325) -->
+  <rect x="190" y="55" width="235" height="270" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6,4" stroke-width="1.2"/>
+  <text x="200" y="70" font-size="11" font-weight="bold" fill="#64748b">公有云控制面 (Control Plane)</text>
+
+  <!-- Group VPC & Sandbox: x=455, y=55, w=280, h=270 (right=735, bottom=325) -->
+  <rect x="455" y="55" width="280" height="270" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6,4" stroke-width="1.2"/>
+  <text x="465" y="70" font-size="11" font-weight="bold" fill="#64748b">私有 VPC 与隔离沙箱面 (Data &amp; Sandbox)</text>
+
+  <!-- Layer 2: Connectors -->
+  <!-- C1 (right=160, cy=115) -> P1 (left=210, cy=115) -->
+  <path d="M165,115 L199,115" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)" fill="none"/>
+  <!-- C2 (right=160, cy=199) -> P2 (left=210, cy=199) -->
+  <path d="M165,199 L199,199" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arrow-red)" fill="none"/>
+  <!-- P1 (bottom=142, cx=307) -> P2 (top=172, cx=307) -->
+  <path d="M307,147 L307,161" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrow-purple)" fill="none"/>
+  <!-- P2 (bottom=226, cx=307) -> P3 (top=256, cx=307) -->
+  <path d="M307,231 L307,245" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-orange)" fill="none"/>
+  <!-- P3 (right=405, cy=283) -> V1 (left=475, cy=283) -->
+  <path d="M410,283 L464,283" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-orange)" fill="none"/>
+  <!-- V1 (top=256, cx=595) -> V2 (bottom=226, cx=595) -->
+  <path d="M595,251 L595,237" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrow-purple)" fill="none"/>
+  <!-- V3 (bottom=142, cx=595) -> V2 (top=172, cx=595) -->
+  <path d="M595,147 L595,161" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow-green)" fill="none"/>
+  <!-- V2 (left=475, cy=199) -> P2 (right=405, cy=199) : sanitized summary return -->
+  <path d="M470,199 L416,199" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-green)" fill="none"/>
+
+  <!-- Layer 3: Foreground boxes & text -->
+  <!-- Col 1: External & HITL -->
+  <rect x="25" y="88" width="135" height="54" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="92" y="110" font-size="12" font-weight="bold" fill="#1e40af" text-anchor="middle">云端 / 第三方 Agent</text>
+  <text x="92" y="128" font-size="10" fill="#1e40af" text-anchor="middle">Remote MCP (/mcp)</text>
+
+  <rect x="25" y="172" width="135" height="54" rx="6" fill="#fce7f3" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="92" y="194" font-size="12" font-weight="bold" fill="#9d174d" text-anchor="middle">企业审批与风控端</text>
+  <text x="92" y="212" font-size="10" fill="#9d174d" text-anchor="middle">HITL 高危写操作确认</text>
+
+  <!-- Col 2: Control Plane -->
+  <rect x="210" y="88" width="195" height="54" rx="6" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="307" y="110" font-size="12" font-weight="bold" fill="#6b21a8" text-anchor="middle">Remote MCP 接入网关</text>
+  <text x="307" y="128" font-size="10" fill="#6b21a8" text-anchor="middle">OAuth 2.1 / Streamable HTTP</text>
+
+  <rect x="210" y="172" width="195" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="307" y="194" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">DLP 策略与审批引擎</text>
+  <text x="307" y="212" font-size="10" fill="#b45309" text-anchor="middle">Scope 校验 / 敏感数据脱敏</text>
+
+  <rect x="210" y="256" width="195" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="307" y="278" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">任务编排与沙箱调度</text>
+  <text x="307" y="296" font-size="10" fill="#b45309" text-anchor="middle">按需加载工具 / 下发指令</text>
+
+  <!-- Col 3: Private VPC & Sandbox -->
+  <rect x="475" y="88" width="240" height="54" rx="6" fill="#d1fae5" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="595" y="110" font-size="12" font-weight="bold" fill="#166534" text-anchor="middle">私有数据库与内网核心服务</text>
+  <text x="595" y="128" font-size="10" fill="#166534" text-anchor="middle">原始数据与凭证不出 VPC 内网</text>
+
+  <rect x="475" y="172" width="240" height="54" rx="6" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="595" y="194" font-size="12" font-weight="bold" fill="#6b21a8" text-anchor="middle">隔离执行沙箱 (MicroVM / gVisor)</text>
+  <text x="595" y="212" font-size="10" fill="#6b21a8" text-anchor="middle">Code Execution 本地过滤大体积载荷</text>
+
+  <rect x="475" y="256" width="240" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="595" y="278" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">PrivateLink / mTLS 安全代理</text>
+  <text x="595" y="296" font-size="10" fill="#b45309" text-anchor="middle">双向证书认证 / 单向受控接入</text>
+
+  <!-- Bottom Legend -->
+  <rect x="65" y="344" width="12" height="10" rx="2" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
+  <text x="83" y="353" font-size="10" fill="#64748b">外部请求</text>
+  <rect x="150" y="344" width="12" height="10" rx="2" fill="#fce7f3" stroke="#ec4899" stroke-width="1"/>
+  <text x="168" y="353" font-size="10" fill="#64748b">HITL 审批确认</text>
+  <rect x="260" y="344" width="12" height="10" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="278" y="353" font-size="10" fill="#64748b">策略与代理</text>
+  <rect x="355" y="344" width="12" height="10" rx="2" fill="#f3e8ff" stroke="#a855f7" stroke-width="1"/>
+  <text x="373" y="353" font-size="10" fill="#64748b">MCP 与沙箱执行</text>
+  <rect x="470" y="344" width="12" height="10" rx="2" fill="#d1fae5" stroke="#22c55e" stroke-width="1"/>
+  <text x="488" y="353" font-size="10" fill="#64748b">内网数据 (虚线仅回传脱敏摘要)</text>
+</svg>
