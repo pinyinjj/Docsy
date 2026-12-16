@@ -51,7 +51,7 @@
 生成 Front Matter 时，仅允许从以下列表复制（注意大小写）：
 
 **Valid Tags (`tags`)**:
-`数据分析`, `Gazebo`, `飞控`, `通信`, `FastDDS`, `ROS`, `ROS 2`, `实用工具`, `AirSim`, `CMake`, `MAVLink`, `MAVLink Router`, `MAVProxy`, `MAVROS`, `MAVSDK`, `MAVSDK-Python`, `Linux`, `lua`, `二次开发`, `Ubuntu`, `Android`, `QGroundControl`, `NiceGUI`, `JavaScript`, `Leaflet`, `无人机`, `地面站`, `Python`, `前端`, `任务规划`, `容器化`, `编译`, `Docker`, `C++`, `C#`, `Qt`, `pymavlink`, `大模型`, `仿真`, `PX4`, `WSL2`, `Windows`, `RPC`, `SITL`, `后端`, `Rust`, `点云`, `思考`, `读后感`, `RAG`, `Agent`, `LangGraph`
+`数据分析`, `Gazebo`, `飞控`, `通信`, `FastDDS`, `ROS`, `ROS 2`, `实用工具`, `AirSim`, `CMake`, `MAVLink`, `MAVLink Router`, `MAVProxy`, `MAVROS`, `MAVSDK`, `MAVSDK-Python`, `Linux`, `lua`, `二次开发`, `Ubuntu`, `Android`, `QGroundControl`, `NiceGUI`, `JavaScript`, `Leaflet`, `无人机`, `地面站`, `Python`, `前端`, `任务规划`, `容器化`, `编译`, `Docker`, `C++`, `C#`, `Qt`, `pymavlink`, `大模型`, `仿真`, `PX4`, `WSL2`, `Windows`, `RPC`, `SITL`, `后端`, `Rust`, `点云`, `思考`, `读后感`, `RAG`, `Agent`, `LangGraph`, `CLI`, `MCP`, `自动化`
 
 **Valid Categories (`categories`)**:
 `技术文档`, `踩坑记录`, `学习笔记`, `游戏插件`
@@ -64,7 +64,7 @@
 
 反引号用于**突出显示**特定元素，具备极其严格的使用边界：
 
-* **✅ 必须使用反引号的场景**：
+* **✅ 允许并优先使用反引号的场景**（受下方密度上限约束）：
 
   * 行内代码：`const x = 1;`
 
@@ -84,9 +84,17 @@
 
   * **严禁**用于数量、单位、模型版本：24GB, 32B, 4-bit, Qwen 3.5, GPT-4。
 
-  * **严禁**将括号 `()` 或 `（）` 内部的完整内容整体包裹在反引号中，例如 ``(`123`)``。括号内部允许按需对代码、路径、变量等局部内容使用反引号，例如 ``(因为`123`所以`456`)``。
+  * **严禁**在括号 `()` 或 `（）` 内部使用任何反引号，无论整体包裹还是局部包裹均不允许，例如 ``(`123`)`` 与 ``(如 `123`)`` 均为错误写法。
+
+  * **严禁**在 Markdown 表格单元格中使用任何反引号。
 
   * **严禁**替代任何标准标点符号（逗号、句号等）。
+
+* **📊 密度上限控制 [强制]**：
+
+  * **每 100 字上限 1 处**：单篇文章的正文（不含 YAML Frontmatter、围栏代码块与 Markdown 表格）按字数统计，**平均每 100 个字最多只能出现 1 处行内反引号标注**（即正文行内反引号对总数不超过正文字数除以 100 向下取整），避免大段正文被高频反引号割裂、影响阅读体验。
+
+  * **取舍优先级**：当正文涉及较多命令、参数、路径或标识符时，**密度上限高于“逐项加反引号”**；仅对首次出现或最关键的核心命令、路径与标识符保留反引号，其余重复项、次要参数与常规名称直接以纯文本呈现，或集中归入围栏代码块展示。
 
 ### 2.2 标点符号与列举冲突 [严禁]
 
