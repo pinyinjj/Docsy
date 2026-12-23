@@ -2,7 +2,7 @@
 title: "使用 pyulog 分析 PX4 飞控日志"
 date: 2025-12-04
 summary: "系统介绍如何使用 pyulog 库从 PX4 ULog 日志中提取有效数据条目，识别关键参数，并通过 matplotlib 生成专业图表以诊断飞行问题。"
-tags: ["PX4", "Python", "飞控", "无人机", "数据分析"]
+tags: ["PX4", "Python", "飞控", "无人机", "数据分析", "EKF2", "ULog"]
 categories: ["技术文档"]
 weight: 10
 draft: false

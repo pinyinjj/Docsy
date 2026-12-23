@@ -2,7 +2,7 @@
 title: "MAVLink Router-安装与使用指南"
 date: 2025-12-01
 summary: "详细介绍 MAVLink Router 从源码编译安装的完整流程，包括依赖安装、编译步骤、串口权限配置，以及命令行使用方法和功能说明。"
-tags: ["MAVLink Router", "MAVLink", "Linux", "Ubuntu", "实用工具", "ROS", "ROS 2", "无人机", "地面站"]
+tags: ["MAVLink Router", "MAVLink", "Linux", "Ubuntu", "实用工具", "ROS", "ROS 2", "无人机", "地面站", "UDP"]
 categories: ["技术文档"]
 weight: 10
 draft: false

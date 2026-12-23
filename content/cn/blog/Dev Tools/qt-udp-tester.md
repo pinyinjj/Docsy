@@ -2,7 +2,7 @@
 title: "Qt UDP Tester: 基于 PyQt5 的高性能协议测试工具"
 date: 2026-04-15
 summary: "一个基于 PyQt5 和 Fluent Design 设计的高性能 UDP 调试与协议测试工具，支持 SQLite 协议持久化与微秒级报文监控。"
-tags: ["Qt", "Python", "实用工具", "通信"]
+tags: ["Qt", "Python", "实用工具", "通信", "UDP"]
 categories: ["技术文档"]
 weight: 10
 draft: false

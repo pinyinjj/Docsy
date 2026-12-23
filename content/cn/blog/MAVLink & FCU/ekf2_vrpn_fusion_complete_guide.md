@@ -2,7 +2,7 @@
 title: "基于 VRPN 的 PX4 EKF2 视觉融合基础调试指南"
 date: 2025-11-25
 summary: "系统性讲解如何将 VRPN 动捕位姿通过 MAVROS 融合到 PX4 EKF2 中，并利用 Gazebo 可视化和 .ulg 日志分析构建闭环调试流程。"
-tags: ["MAVLink", "MAVROS", "PX4", "ROS", "ROS 2", "无人机", "通信", "仿真", "Python", "QGroundControl", "飞控", "Gazebo"]
+tags: ["MAVLink", "MAVROS", "PX4", "ROS", "ROS 2", "无人机", "通信", "仿真", "Python", "QGroundControl", "飞控", "Gazebo", "EKF2", "ULog"]
 categories: ["技术文档"]
 weight: 10
 draft: false

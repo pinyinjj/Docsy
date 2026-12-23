@@ -2,7 +2,7 @@
 title: "在 Linux 上使用 Epic Asset Manager 管理 UE 资源库"
 date: 2025-01-27
 summary: "介绍如何在 Linux 系统上安装和使用 Epic Asset Manager 来管理 Unreal Engine 资产和项目。"
-tags: ["Ubuntu", "实用工具", "仿真", "Linux"]
+tags: ["Ubuntu", "实用工具", "仿真", "Linux", "Unreal Engine"]
 categories: ["技术文档"]
 weight: 10
 draft: false

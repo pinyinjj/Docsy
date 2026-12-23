@@ -58,7 +58,7 @@
 生成 Front Matter 时，仅允许从以下列表复制（注意大小写）：
 
 **Valid Tags (`tags`)**:
-`数据分析`, `Gazebo`, `飞控`, `通信`, `FastDDS`, `ROS`, `ROS 2`, `实用工具`, `AirSim`, `CMake`, `MAVLink`, `MAVLink Router`, `MAVProxy`, `MAVROS`, `MAVSDK`, `MAVSDK-Python`, `Linux`, `lua`, `二次开发`, `Ubuntu`, `Android`, `QGroundControl`, `NiceGUI`, `JavaScript`, `Leaflet`, `无人机`, `地面站`, `Python`, `前端`, `任务规划`, `容器化`, `编译`, `Docker`, `C++`, `C#`, `Qt`, `pymavlink`, `大模型`, `仿真`, `PX4`, `WSL2`, `Windows`, `RPC`, `SITL`, `后端`, `Rust`, `点云`, `思考`, `读后感`, `RAG`, `Agent`, `LangGraph`, `CLI`, `MCP`, `自动化`
+`数据分析`, `Gazebo`, `飞控`, `通信`, `FastDDS`, `ROS`, `ROS 2`, `实用工具`, `AirSim`, `CMake`, `MAVLink`, `MAVLink Router`, `MAVProxy`, `MAVROS`, `MAVSDK`, `MAVSDK-Python`, `Linux`, `lua`, `二次开发`, `Ubuntu`, `Android`, `QGroundControl`, `NiceGUI`, `JavaScript`, `Leaflet`, `无人机`, `地面站`, `Python`, `前端`, `任务规划`, `容器化`, `编译`, `Docker`, `C++`, `C#`, `Qt`, `pymavlink`, `大模型`, `仿真`, `PX4`, `WSL2`, `Windows`, `RPC`, `SITL`, `后端`, `Rust`, `点云`, `思考`, `读后感`, `RAG`, `Agent`, `LangGraph`, `CLI`, `MCP`, `自动化`, `云计算`, `边缘计算`, `Serverless`, `Cloudflare`, `CDN`, `网络架构`, `UDP`, `Zstd`, `API`, `3D渲染`, `Qt Quick`, `ADB`, `Markdown`, `FastAPI`, `Whisper`, `QML`, `EKF2`, `ULog`, `Unreal Engine`, `CSS`
 
 **Valid Categories (`categories`)**:
 `技术文档`, `踩坑记录`, `学习笔记`, `游戏插件`

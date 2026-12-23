@@ -2,7 +2,7 @@
 title: "静态页面中的动态交互：CSS 空间换逻辑实践"
 date: 2026-04-16
 summary: "探讨如何利用现代 CSS 特性（如 :has() 伪类与 Grid 布局）在无需 JavaScript 的情况下实现高响应性的鼠标追踪交互效果。"
-tags: ["前端", "JavaScript"]
+tags: ["前端", "JavaScript", "CSS"]
 categories: ["技术文档", "学习笔记"]
 weight: 10
 draft: false

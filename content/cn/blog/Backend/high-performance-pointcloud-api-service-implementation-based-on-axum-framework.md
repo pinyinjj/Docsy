@@ -2,7 +2,7 @@
 title: "基于 Axum 框架的高性能点云 API 服务实现"
 date: 2026-05-27
 summary: "本文系统说明基于 Axum 框架的高性能点云 API 的服务定位，配置模型，点云融合流程，压缩协议，ROS 回发布机制，HTTP API 行为以及实现边界。"
-tags: ["后端", "Rust", "ROS", "点云"]
+tags: ["后端", "Rust", "ROS", "点云", "Zstd", "API"]
 categories: ["技术文档"]
 weight: 10
 draft: false

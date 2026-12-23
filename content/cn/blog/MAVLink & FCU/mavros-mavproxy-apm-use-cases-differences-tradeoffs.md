@@ -2,7 +2,7 @@
 title: "MAVROS 与 MAVProxy：APM 平台上的使用场景、差异与取舍"
 date: 2025-10-31
 summary: "面向 ArduPilot/APM 的 MAVROS 与 MAVProxy 定位、原理、场景与选型对比，给出组合策略与替代方案。"
-tags: ["MAVLink", "MAVLink Router", "MAVProxy", "MAVROS", "MAVSDK", "PX4", "QGroundControl", "无人机", "地面站"]
+tags: ["MAVLink", "MAVLink Router", "MAVProxy", "MAVROS", "MAVSDK", "PX4", "QGroundControl", "无人机", "地面站", "UDP"]
 categories: ["技术文档", "学习笔记"]
 draft: false
 ---

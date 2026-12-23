@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="300" viewBox="0 0 780 300" role="img" aria-labelledby="title desc">
+  <title id="title">手机用户、边缘设备与云服务</title>
+  <desc id="desc">云平台将函数分发到边缘节点。手机向节点发起请求，节点可以直接响应，也可以先向云服务查询数据。</desc>
+  <defs>
+    <style>
+      text { font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif; text-anchor:middle; fill:#334155; font-size:15px }
+      .name { font-size:19px; font-weight:700; fill:#0f172a }
+      .icon { fill:none; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8L2 4Z" fill="#475569"/>
+    </marker>
+    <marker id="deploy" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8L2 4Z" fill="#7040b5"/>
+    </marker>
+  </defs>
+  <rect width="780" height="300" rx="16" fill="#fff"/>
+  <!-- Nodes: x 22–182, 310–470, 598–758; y 84–248 -->
+  <rect x="22" y="84" width="160" height="164" rx="16" fill="#eff6ff" stroke="#60a5fa"/>
+  <rect x="310" y="84" width="160" height="164" rx="16" fill="#ecfdf5" stroke="#34b399"/>
+  <rect x="598" y="84" width="160" height="164" rx="16" fill="#f5f3ff" stroke="#a78bfa"/>
+  <g class="icon">
+    <g stroke="#2563eb">
+      <rect x="87" y="104" width="30" height="50" rx="6"/>
+      <path d="M98 110h8M99 148h6"/>
+    </g>
+    <g stroke="#047857">
+      <rect x="364" y="108" width="52" height="18" rx="4"/>
+      <rect x="364" y="133" width="52" height="18" rx="4"/>
+      <path d="M372 117h2m7 0h4m-13 25h2m7 0h4"/>
+    </g>
+    <path stroke="#7040b5" d="M660 149C639 149 638 121 657 120C664 94 700 102 700 123C720 125 716 149 699 149Z"/>
+  </g>
+  <text class="name" x="102" y="185">手机用户</text>
+  <text class="name" x="390" y="185">边缘设备</text>
+  <text class="name" x="678" y="185">云服务</text>
+  <text x="102" y="219">浏览器展示结果</text>
+  <text x="390" y="219">就近执行函数</text>
+  <text x="678" y="219">托管代码与数据</text>
+  <g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M187 143H299"/>
+    <path d="M305 190H193"/>
+    <path d="M475 143H587"/>
+    <path d="M593 190H481"/>
+  </g>
+  <path d="M678 79Q678 53 652 53H416Q390 53 390 73" fill="none" stroke="#7040b5" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#deploy)"/>
+  <text x="534" y="34" style="fill:#7040b5">部署时分发函数代码</text>
+  <text x="246" y="128">发起请求</text>
+  <text x="246" y="217">返回响应</text>
+  <text x="534" y="128">按需查询</text>
+  <text x="534" y="217">返回数据</text>
+  <text x="390" y="280">边缘设备能独立处理请求时，无需访问云端后端。</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="562" viewBox="0 0 780 562" role="img" aria-labelledby="title desc">
+  <title id="title">从域名访问到 Worker 分流</title>
+  <desc id="desc">浏览器解析已代理的域名后通过任播连接到 Cloudflare。路由匹配时，Worker 可以直接响应或通过隧道请求家庭源站。未匹配时按常规缓存和回源规则处理。</desc>
+  <defs>
+    <style>
+      text {font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif;text-anchor:middle;font-size:16px;font-weight:600;fill:#172554}
+      .sub {font-size:14px;font-weight:400;fill:#475569}
+    </style>
+    <marker id="a0" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="#475569"/></marker>
+    <marker id="a1" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="#047857"/></marker>
+    <marker id="a2" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="#b45309"/></marker>
+  </defs>
+  <rect width="780" height="562" rx="14" fill="white"/>
+  <!-- Top row y 22–88. Cloudflare x 22–758, y 116–434. -->
+  <rect x="22" y="116" width="736" height="318" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text x="136" y="146">Cloudflare 边缘节点</text>
+  <g><rect x="22" y="22" width="192" height="66" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="118" y="50">浏览器访问域名</text><text class="sub" x="118" y="73">demo.example.com</text></g>
+  <g><rect x="242" y="22" width="262" height="66" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+    <text x="373" y="50">① DNS 解析</text><text class="sub" x="373" y="73">返回 Cloudflare 任播 IP</text></g>
+  <g><rect x="532" y="22" width="226" height="66" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+    <text x="645" y="50">② Anycast 网络路由</text><text class="sub" x="645" y="73">连接到合适的接入节点</text></g>
+  <g><rect x="258" y="159" width="264" height="66" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+    <text x="390" y="187">③ 匹配 Workers Route？</text><text class="sub" x="390" y="210">按请求网址判断是否执行函数</text></g>
+  <g><rect x="40" y="159" width="156" height="66" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="118" y="187">常规处理</text><text class="sub" x="118" y="210">按策略缓存或回源</text></g>
+  <g><rect x="258" y="280" width="264" height="66" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+    <text x="390" y="308">④ 执行 Worker</text><text class="sub" x="390" y="331">按请求方法和路径分流</text></g>
+  <g><rect x="40" y="280" width="156" height="66" rx="10" fill="#ecfdf5" stroke="#34d399"/>
+    <text x="118" y="308">边缘直接响应</text><text class="sub" x="118" y="331">GET /edge/status</text></g>
+  <g><rect x="584" y="280" width="156" height="66" rx="10" fill="#fff7ed" stroke="#fb923c"/>
+    <text x="662" y="308">请求源站</text><text class="sub" x="662" y="331">GET /api/time</text></g>
+  <g><rect x="584" y="474" width="156" height="66" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="662" y="502">家庭源站</text><text class="sub" x="662" y="525">读取服务器时间</text></g>
+  <g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a0)">
+    <path d="M219 55H231"/><path d="M509 55H521"/>
+    <path d="M645 93V137Q645 192 590 192H533"/>
+    <path d="M253 192H207"/><path d="M390 230V269"/>
+    <path d="M253 313H207" stroke="#047857" marker-end="url(#a1)"/>
+    <path d="M527 313H573" stroke="#b45309" marker-end="url(#a2)"/>
+    <path d="M662 351V463" stroke="#b45309" marker-end="url(#a2)"/>
+  </g>
+  <text x="227" y="179" class="sub">否</text>
+  <text x="414" y="257" class="sub">是</text>
+  <text x="144" y="377" style="fill:#047857">return Response.json(…)</text>
+  <text x="144" y="402" class="sub">无需访问家庭源站</text>
+  <text x="470" y="377" style="fill:#b45309">await fetch(request)</text>
+  <text x="470" y="402" class="sub">经 Cloudflare Tunnel 回源</text>
+  <text x="136" y="501" style="fill:#047857">X-Handled-By: edge</text>
+  <text x="136" y="526" class="sub">响应由 Worker 生成</text>
+  <text x="414" y="501" style="fill:#b45309">X-Handled-By: home</text>
+  <text x="414" y="526" class="sub">响应由源站生成，Worker 转发</text>
+</svg>

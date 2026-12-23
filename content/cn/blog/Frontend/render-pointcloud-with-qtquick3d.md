@@ -2,7 +2,7 @@
 title: "基于 Qt Quick 3D 的面向实时渲染多机点云渲染实现"
 date: 2026-05-25
 summary: "本文深度解析基于 Qt Quick 3D 的实时点云渲染架构，重点介绍 SoA 布局配合 Zstd 压缩与字节重排（Byte Shuffle）的数据管线优化，并针对流式传输中的工程治理提出差分编码与锚点机制等后续优化路径。"
-tags: ["QGroundControl", "ROS", "Qt", "C++", "无人机", "前端", "Rust", "点云"]
+tags: ["QGroundControl", "ROS", "Qt", "C++", "无人机", "前端", "Rust", "点云", "Zstd", "3D渲染", "Qt Quick"]
 categories: ["技术文档", "学习笔记"]
 weight: 10
 draft: false

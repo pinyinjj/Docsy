@@ -2,7 +2,7 @@
 title: "面向 Agent 的云端后端接入架构、部署方案与 MCP 工程规范"
 date: 2026-12-15
 summary: "系统梳理云端后端接入 Agent 的主流架构选型与双入口并行拓扑，深入解析 Remote MCP 工程设计原则，CLI 与 Skill 落地实践，并重点展开云端平台的四种云上部署方案与商业化权益治理。"
-tags: ["后端", "Agent", "大模型", "CLI", "MCP", "自动化"]
+tags: ["后端", "Agent", "大模型", "CLI", "MCP", "自动化", "API"]
 categories: ["技术文档"]
 weight: 10
 draft: false

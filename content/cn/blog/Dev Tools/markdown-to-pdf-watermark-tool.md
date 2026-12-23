@@ -2,7 +2,7 @@
 title: "Markdown 转 PDF 加水印工具"
 date: 2025-10-29
 summary: "将 Markdown 渲染为 GitHub 风格 PDF，支持 Mermaid 与批量水印，含中文字体与多平台指引。"
-tags: ["Python", "Linux", "Windows", "Ubuntu", "实用工具"]
+tags: ["Python", "Linux", "Windows", "Ubuntu", "实用工具", "Markdown"]
 categories: ["技术文档"]
 weight: 10
 draft: false

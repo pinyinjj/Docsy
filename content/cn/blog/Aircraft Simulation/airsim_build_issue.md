@@ -2,7 +2,7 @@
 title: "AirSim 编译时 UnrealBuildTool 路径错误问题解决方案"
 date: 2026-01-16
 summary: "解决使用 Visual Studio 2022 编译 AirSim 时出现卡在 Generating files for Blocks.uproject 的问题，错误原因在于 UnrealBuildTool 路径配置错误，修复 GenerateProjectFiles.bat 脚本中的路径即可解决。"
-tags: ["AirSim", "编译", "Windows", "C++"]
+tags: ["AirSim", "编译", "Windows", "C++", "Unreal Engine"]
 categories: ["踩坑记录"]
 weight: 10
 draft: false

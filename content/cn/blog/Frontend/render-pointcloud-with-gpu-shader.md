@@ -2,7 +2,7 @@
 title: "基于 GPU Shader 投影的多机点云实时渲染实现"
 date: 2026-07-06
 summary: "本文深入解析基于 GPU Vertex Shader 投影的点云渲染管线，涵盖从 HTTP 异步数据拉取、Zstd 解压与字节 Unshuffle 管线、SoA 到 AoS 数据重组、GPU 端 MVP 矩阵投影变换，到多机轨迹渲染与 3D 锥体方向指示器的完整技术链路，并分析其无人机跟随动画等交互特性。"
-tags: ["Qt", "C++", "无人机", "前端", "点云", "QGroundControl"]
+tags: ["Qt", "C++", "无人机", "前端", "点云", "QGroundControl", "Zstd", "3D渲染", "Qt Quick"]
 categories: ["技术文档"]
 weight: 30
 draft: false

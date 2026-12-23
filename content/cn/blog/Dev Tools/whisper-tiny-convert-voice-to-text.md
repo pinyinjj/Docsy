@@ -2,7 +2,7 @@
 title: "使用 Whisper Tiny 模型实现快速语音转文字：Python 部署与实践指南"
 date: 2025-12-02
 summary: "从零开始部署 Whisper Tiny 模型，实现快速语音转文字功能。涵盖环境配置、模型加载、FastAPI 接口封装、单例模式优化等实战技巧，适合实时交互场景的轻量级解决方案。"
-tags: ["Python", "后端", "实用工具"]
+tags: ["Python", "后端", "实用工具", "API", "FastAPI", "Whisper"]
 categories: ["技术文档"]
 weight: 10
 ---
