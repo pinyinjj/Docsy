@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="326" viewBox="0 0 750 326" role="img" aria-labelledby="title desc">
+  <title id="title">CloudFront 缓存与 Lambda@Edge 触发位置</title>
+  <desc id="desc">请求从左上方向右流动。命中缓存时直接转向用户响应。未命中时访问右侧源站，再沿下方路径返回。</desc>
+  <defs>
+    <style>
+      text { font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif; text-anchor:middle; font-size:16px; fill:#172554; font-weight:600 }
+      .sub { font-size:13px; font-weight:400; fill:#475569 }
+    </style>
+    <marker id="a0" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="#475569"/></marker>
+    <marker id="a1" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="#047857"/></marker>
+  </defs>
+  <rect width="750" height="326" rx="14" fill="white"/>
+  <text x="375" y="35">CloudFront 边缘节点</text>
+  <rect x="118" y="46" width="514" height="248" rx="14" stroke="#94a3b8" stroke-dasharray="5 4" fill="#f8fafc"/>
+  <!-- Upper row 62–130, lower row 210–278. Side nodes 111–191. -->
+  <g>
+    <rect x="22" y="111" width="82" height="80" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="63" y="157">用户</text>
+  </g>
+  <g>
+    <rect x="132" y="62" width="146" height="68" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+    <text x="205" y="92">① 用户请求</text>
+    <text class="sub" x="205" y="114">Viewer Request</text>
+  </g>
+  <g>
+    <rect x="306" y="62" width="138" height="68" rx="10" fill="#ecfdf5" stroke="#34d399"/>
+    <text x="375" y="102">查询缓存</text>
+  </g>
+  <g>
+    <rect x="472" y="62" width="146" height="68" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+    <text x="545" y="92">② 源站请求</text>
+    <text class="sub" x="545" y="114">Origin Request</text>
+  </g>
+  <g>
+    <rect x="646" y="111" width="82" height="80" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="687" y="157">源站</text>
+  </g>
+  <g>
+    <rect x="472" y="210" width="146" height="68" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+    <text x="545" y="240">③ 源站响应</text>
+    <text class="sub" x="545" y="262">Origin Response</text>
+  </g>
+  <g>
+    <rect x="306" y="210" width="138" height="68" rx="10" fill="#ecfdf5" stroke="#34d399"/>
+    <text x="375" y="250">按策略缓存</text>
+  </g>
+  <g>
+    <rect x="132" y="210" width="146" height="68" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+    <text x="205" y="240">④ 用户响应</text>
+    <text class="sub" x="205" y="262">Viewer Response</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a0)">
+    <path d="M63 106Q63 96 73 96H121"/>
+    <path d="M283 96H295"/>
+    <path d="M449 96H461"/>
+    <path d="M623 96H683Q687 96 687 100"/>
+    <path d="M687 196V230Q687 244 673 244H629"/>
+    <path d="M467 244H455"/>
+    <path d="M301 244H289"/>
+    <path d="M127 244H77Q63 244 63 230V202"/>
+  </g>
+  <path d="M375 135V158Q375 170 363 170H217Q205 170 205 182V199" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#a1)"/>
+  <text x="287" y="157" style="fill:#047857;font-size:14px">命中直接返回</text>
+  <text x="528" y="164" class="sub">未命中时回源</text>
+  <text x="528" y="185" class="sub">经 ② 和 ③ 返回</text>
+</svg>

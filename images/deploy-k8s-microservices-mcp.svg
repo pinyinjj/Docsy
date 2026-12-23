@@ -1,0 +1,123 @@
+<svg viewBox="0 0 760 376" width="760" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#a855f7"/>
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+
+  <!-- Full canvas background -->
+  <rect x="0" y="0" width="760" height="376" fill="#ffffff"/>
+
+  <!-- Title (content center: (25+735)/2 = 380) -->
+  <text x="380" y="32" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="middle">方案三：Kubernetes 多租户微服务网格部署架构 (K8s / GKE)</text>
+
+  <!-- Layer 1: Dashed grouping boxes -->
+  <!-- Group K8s: x=195, y=55, w=340, h=270 (right=535, bottom=325) -->
+  <rect x="195" y="55" width="340" height="270" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6,4" stroke-width="1.2"/>
+  <text x="205" y="70" font-size="11" font-weight="bold" fill="#64748b">K8s 集群微服务网格 (Multi-Tenant Namespace)</text>
+
+  <!-- Group Persistence: x=565, y=55, w=170, h=270 (right=735, bottom=325) -->
+  <rect x="565" y="55" width="170" height="270" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6,4" stroke-width="1.2"/>
+  <text x="575" y="70" font-size="11" font-weight="bold" fill="#64748b">多租户存储与可观测层</text>
+
+  <!-- Layer 2: Connectors -->
+  <!-- C1 (right=165, cy=115) -> K1 (left=210, cy=115) -->
+  <path d="M170,115 L199,115" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)" fill="none"/>
+  <!-- C2 (right=165, cy=283) -> K3 (left=210, cy=283) -->
+  <path d="M170,283 L199,283" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)" fill="none"/>
+  <!-- K1 (bottom=142, cx=275) -> K2 (top=172, cx=275) -->
+  <path d="M275,147 L275,161" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-orange)" fill="none"/>
+  <!-- K3 (top=256, cx=275) -> K2 (bottom=226, cx=275) -->
+  <path d="M275,251 L275,237" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-orange)" fill="none"/>
+  <!-- K1 (right=340, cy=115) -> K4 (left=370, cy=115) -->
+  <path d="M345,115 L359,115" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrow-purple)" fill="none"/>
+  <!-- K2 (right=340, cy=199) -> K5 (left=370, cy=199) -->
+  <path d="M345,199 L359,199" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-orange)" fill="none"/>
+  <!-- K3 (right=340, cy=283) -> K6 (left=370, cy=283) -->
+  <path d="M345,283 L359,283" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-orange)" fill="none"/>
+  <!-- K4 (bottom=142, cx=445) -> K5 (top=172, cx=445) -->
+  <path d="M445,147 L445,161" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrow-purple)" fill="none"/>
+  <!-- K5 (bottom=226, cx=445) -> K6 (top=256, cx=445) -->
+  <path d="M445,231 L445,245" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-orange)" fill="none"/>
+  <!-- K4 (right=520, cy=115) -> P1 (left=580, cy=115) -->
+  <path d="M525,115 L569,115" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow-green)" fill="none"/>
+  <!-- K5 (right=520, cy=199) -> P2 (left=580, cy=199) -->
+  <path d="M525,199 L569,199" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow-green)" fill="none"/>
+  <!-- K6 (right=520, cy=283) -> P3 (left=580, cy=283) -->
+  <path d="M525,283 L569,283" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow-green)" fill="none"/>
+
+  <!-- Layer 3: Foreground boxes & text -->
+  <!-- Col 1: Clients -->
+  <rect x="25" y="88" width="140" height="54" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="95" y="110" font-size="12" font-weight="bold" fill="#1e40af" text-anchor="middle">外部 AI 客户端</text>
+  <text x="95" y="128" font-size="10" fill="#1e40af" text-anchor="middle">Streamable HTTP (/mcp)</text>
+
+  <rect x="25" y="256" width="140" height="54" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="95" y="278" font-size="12" font-weight="bold" fill="#1e40af" text-anchor="middle">Web 与内部 CLI</text>
+  <text x="95" y="296" font-size="10" fill="#1e40af" text-anchor="middle">/api/v1/* HTTP 调用</text>
+
+  <!-- K8s Col A: Ingress, IAM, API Gateway -->
+  <rect x="210" y="88" width="130" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="275" y="110" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">MCP Ingress 网关</text>
+  <text x="275" y="128" font-size="10" fill="#b45309" text-anchor="middle">TLS / WAF / SSE 路由</text>
+
+  <rect x="210" y="172" width="130" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="275" y="194" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">IAM / OIDC 中心</text>
+  <text x="275" y="212" font-size="10" fill="#b45309" text-anchor="middle">OAuth 2.1 / 租户 RBAC</text>
+
+  <rect x="210" y="256" width="130" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="275" y="278" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">API 网关 Pods</text>
+  <text x="275" y="296" font-size="10" fill="#b45309" text-anchor="middle">JWT / PAT 校验与路由</text>
+
+  <!-- K8s Col B: BFF Pods & Core Services -->
+  <rect x="370" y="88" width="150" height="54" rx="6" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="445" y="110" font-size="12" font-weight="bold" fill="#6b21a8" text-anchor="middle">Remote MCP BFF Pods</text>
+  <text x="445" y="128" font-size="10" fill="#6b21a8" text-anchor="middle">HPA 独立扩缩 / 聚合裁剪</text>
+
+  <rect x="370" y="172" width="150" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="445" y="194" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">策略与配额网格</text>
+  <text x="445" y="212" font-size="10" fill="#b45309" text-anchor="middle">权益校验 / 审批 / 审计</text>
+
+  <rect x="370" y="256" width="150" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="445" y="278" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">核心 Service 微服务</text>
+  <text x="445" y="296" font-size="10" fill="#b45309" text-anchor="middle">gRPC 域服务集群</text>
+
+  <!-- Persistence Layer -->
+  <rect x="580" y="88" width="140" height="54" rx="6" fill="#d1fae5" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="650" y="110" font-size="12" font-weight="bold" fill="#166534" text-anchor="middle">Redis 分布式缓存</text>
+  <text x="650" y="128" font-size="10" fill="#166534" text-anchor="middle">QPS 限流 / 工具会话</text>
+
+  <rect x="580" y="172" width="140" height="54" rx="6" fill="#d1fae5" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="650" y="194" font-size="12" font-weight="bold" fill="#166534" text-anchor="middle">审计与可观测平台</text>
+  <text x="650" y="212" font-size="10" fill="#166534" text-anchor="middle">OTel / 审计日志归档</text>
+
+  <rect x="580" y="256" width="140" height="54" rx="6" fill="#d1fae5" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="650" y="278" font-size="12" font-weight="bold" fill="#166534" text-anchor="middle">多租户数据集群</text>
+  <text x="650" y="296" font-size="10" fill="#166534" text-anchor="middle">Postgres / 向量检索库</text>
+
+  <!-- Bottom Legend -->
+  <rect x="120" y="344" width="12" height="10" rx="2" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
+  <text x="138" y="353" font-size="10" fill="#64748b">外部流量</text>
+  <rect x="215" y="344" width="12" height="10" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="233" y="353" font-size="10" fill="#64748b">网关、治理与核心服务</text>
+  <rect x="370" y="344" width="12" height="10" rx="2" fill="#f3e8ff" stroke="#a855f7" stroke-width="1"/>
+  <text x="388" y="353" font-size="10" fill="#64748b">独立扩缩 MCP BFF</text>
+  <rect x="510" y="344" width="12" height="10" rx="2" fill="#d1fae5" stroke="#22c55e" stroke-width="1"/>
+  <text x="528" y="353" font-size="10" fill="#64748b">持久化与可观测存储</text>
+</svg>

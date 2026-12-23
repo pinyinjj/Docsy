@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="574" viewBox="0 0 800 574" role="img" aria-labelledby="title desc">
+<title id="title">网站请求与现场数据的边缘处理路径</title>
+<desc id="desc">用户请求由边缘节点分流或鉴权，可直接响应或回源。现场网关将车辆事件和振动读数转换为统计值和异常片段后上传。</desc>
+<defs>
+<style>
+text {font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif;text-anchor:middle;font-size:16px;fill:#172554;font-weight:600}
+.sub {font-size:14px;font-weight:400;fill:#475569}
+</style>
+<marker id="a0" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="#475569"/></marker>
+<marker id="a1" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="#047857"/></marker>
+</defs>
+<rect width="800" height="574" fill="white" rx="14"/>
+<!-- Edge boundaries x 158–642; top 48–294, bottom 364–552 -->
+<text x="400" y="33">网络边缘节点</text>
+<text x="400" y="349">现场边缘网关</text>
+<g fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 4">
+<rect x="158" y="48" width="484" height="246" rx="14"/>
+<rect x="158" y="364" width="484" height="188" rx="14"/>
+</g>
+<g><rect x="22" y="138" width="122" height="66" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="83" y="167">用户终端</text><text class="sub" x="83" y="189">浏览器或播放器</text></g>
+<g><rect x="172" y="63" width="214" height="66" rx="10" fill="#eff6ff" stroke="#60a5fa"/><text x="279" y="92">① 处理请求</text><text class="sub" x="279" y="114">区域分流 · 灰度分组 · 鉴权</text></g>
+<g><rect x="414" y="63" width="214" height="66" rx="10" fill="#eff6ff" stroke="#60a5fa"/><text x="521" y="92">② 请求源站</text><text class="sub" x="521" y="114">获取缺失的页面或视频</text></g>
+<g><rect x="656" y="138" width="122" height="66" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="717" y="167">业务源站</text><text class="sub" x="717" y="189">页面或视频</text></g>
+<g><rect x="414" y="213" width="214" height="66" rx="10" fill="#eff6ff" stroke="#60a5fa"/><text x="521" y="242">③ 接收内容</text><text class="sub" x="521" y="264">按策略更新缓存</text></g>
+<g><rect x="172" y="213" width="214" height="66" rx="10" fill="#ecfdf5" stroke="#34d399"/><text x="279" y="242">④ 返回响应</text><text class="sub" x="279" y="264">跳转地址、内容或拒绝提示</text></g>
+<text x="400" y="157" class="sub">需要源站内容且缓存未命中</text>
+<text x="400" y="191" style="fill:#047857;font-size:14px">本地跳转、拒绝或命中缓存</text>
+<g><rect x="22" y="379" width="122" height="66" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="83" y="408">路口摄像机</text><text class="sub" x="83" y="430">车辆通过事件</text></g>
+<g><rect x="172" y="379" width="214" height="66" rx="10" fill="#eff6ff" stroke="#60a5fa"/><text x="279" y="408">按车道统计</text><text class="sub" x="279" y="430">每分钟汇总车辆数</text></g>
+<g><rect x="414" y="379" width="214" height="66" rx="10" fill="#ecfdf5" stroke="#34d399"/><text x="521" y="408">上传车流量</text><text class="sub" x="521" y="430">无需上传原始视频</text></g>
+<g><rect x="656" y="379" width="122" height="66" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="717" y="408">交通中心</text><text class="sub" x="717" y="430">分析拥堵趋势</text></g>
+<g><rect x="22" y="471" width="122" height="66" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="83" y="500">振动传感器</text><text class="sub" x="83" y="522">连续采样读数</text></g>
+<g><rect x="172" y="471" width="214" height="66" rx="10" fill="#eff6ff" stroke="#60a5fa"/><text x="279" y="500">检测设备异常</text><text class="sub" x="279" y="522">计算峰值并比较阈值</text></g>
+<g><rect x="414" y="471" width="214" height="66" rx="10" fill="#ecfdf5" stroke="#34d399"/><text x="521" y="500">筛选上传数据</text><text class="sub" x="521" y="522">统计值及异常片段</text></g>
+<g><rect x="656" y="471" width="122" height="66" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="717" y="500">运维中心</text><text class="sub" x="717" y="522">排查设备故障</text></g>
+<g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a0)">
+<path d="M83 133V111Q83 96 98 96H161"/>
+<path d="M391 96H403"/>
+<path d="M633 96H702Q717 96 717 111V127"/>
+<path d="M717 209V231Q717 246 702 246H639"/>
+<path d="M409 246H397"/>
+<path d="M167 246H98Q83 246 83 231V215"/>
+<path d="M149 412h12"/>
+<path d="M391 412h12"/>
+<path d="M633 412h12"/>
+<path d="M149 504h12"/>
+<path d="M391 504h12"/>
+<path d="M633 504h12"/>
+<path d="M223 134V202" stroke="#047857" marker-end="url(#a1)"/>
+</g>
+</svg>
